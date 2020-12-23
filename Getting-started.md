@@ -39,7 +39,7 @@ CC server address (domain name or ip address): 1.2.3.4
 
 To run your CC server: `./emp3r0r`
 
-PS I suggest you have `tmux` installed before using the CC program
+PS I suggest you have [tmux](https://github.com/jm33-m0/emp3r0r/wiki/Tmux) installed before using the CC program
 
 ### TOR
 
