@@ -57,3 +57,41 @@ CC server address (domain name or ip address): cc.onion
 >> creating serial
 ...
 ```
+
+To run your CC server: `./emp3r0r`
+
+### CDN
+
+First you need a CDN that can forward websocket traffic for you. FYI, Cloudflare can do that.
+
+I assume you already knew how to configure a CDN for your website. Here we put our CC server behind Nginx:
+
+```text
+       HTTP2           websocket in TLS        websocket          websocket                       HTTP2
+agent -------> socks5 ------------------> CDN -----------> Nginx ----------> CC websocket server -------> CC
+```
+
+Nginx config:
+
+```conf
+  location /emp3r0r {
+        proxy_pass http://127.0.0.1:9000/ws;
+        proxy_redirect off; 
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $http_host;
+
+        # Show realip
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+```
+
+To build CC, just change CC IP to your domain name (eg. cc.example.com)
+
+To run CC server with CDN support enabled:
+
+```bash
+./cc -cdn2proxy 9000 # 9000 is the listening port of websocket server
+```
