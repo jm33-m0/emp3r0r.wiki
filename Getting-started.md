@@ -1,5 +1,18 @@
 # how to build
 
+<!-- vim-markdown-toc GFM -->
+
+* [CC (Command and Control)](#cc-command-and-control)
+    * [Direct connection](#direct-connection)
+    * [TOR](#tor)
+    * [CDN](#cdn)
+* [Agent](#agent)
+    * [Direct connection](#direct-connection-1)
+    * [TOR](#tor-1)
+    * [CDN](#cdn-1)
+
+<!-- vim-markdown-toc -->
+
 ## CC (Command and Control)
 
 This program includes a terminal UI, allowing you to navigate through emp3r0r's features and control your targets (agents)
@@ -15,9 +28,9 @@ Currently, emp3r0r supports:
 Under `./core`, run `build.py` like this:
 
 ```bash
-❯ ./build.py cc                                                                                                
-CC server address (domain name or ip address): 1.2.3.4                                                         
-[!] Generating new certs...                                                                                    
+❯ ./build.py cc
+CC server address (domain name or ip address): 1.2.3.4
+[!] Generating new certs...
 >> creating serial
 ...
 ```
@@ -51,9 +64,9 @@ cc.onion
 When your hidden service is ready, you can build CC program like this:
 
 ```bash
-❯ ./build.py cc                                                                                                
-CC server address (domain name or ip address): cc.onion  
-[!] Generating new certs...                                                                                    
+❯ ./build.py cc
+CC server address (domain name or ip address): cc.onion
+[!] Generating new certs...
 >> creating serial
 ...
 ```
@@ -76,7 +89,7 @@ Nginx config:
 ```conf
   location /emp3r0r {
         proxy_pass http://127.0.0.1:9000/ws;
-        proxy_redirect off; 
+        proxy_redirect off;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
@@ -95,3 +108,11 @@ To run CC server with CDN support enabled:
 ```bash
 ./cc -cdn2proxy 9000 # 9000 is the listening port of websocket server
 ```
+
+## Agent
+
+### Direct connection
+
+### TOR
+
+### CDN
