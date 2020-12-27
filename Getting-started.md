@@ -37,6 +37,8 @@ CC server address (domain name or ip address): 1.2.3.4
 
 `1.2.3.4` should be the actual domain/IP address of your CC server, and it has to be reachable for your agents
 
+If your CC server had more than one names, add them in the prompt, this makes sure the generated cert works for all the names
+
 To run your CC server: `./emp3r0r`
 
 PS I suggest you have [tmux](https://github.com/jm33-m0/emp3r0r/wiki/Tmux) installed before using the CC program
