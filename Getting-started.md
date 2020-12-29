@@ -63,7 +63,7 @@ TOR domain name:
 cc.onion
 ```
 
-When your hidden service is ready, you can build CC program as mentioned in [Direct connection](#direct-connection-1)
+When your hidden service is ready, you can build CC program as mentioned in [Direct connection](#direct-connection)
 
 To run your CC server: `./emp3r0r`
 
@@ -95,7 +95,7 @@ location /emp3r0r {
 }
 ```
 
-When your CDN and Nginx are ready, you can build CC program as mentioned in [Direct connection](#direct-connection-1)
+When your CDN and Nginx are ready, you can build CC program as mentioned in [Direct connection](#direct-connection)
 
 To run CC server with CDN support enabled:
 
