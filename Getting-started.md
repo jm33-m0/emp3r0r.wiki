@@ -27,9 +27,9 @@ Currently, emp3r0r supports:
 
 Under `./core`, run `build.py` like this:
 
-```bash
-❯ ./build.py cc
-CC server address (domain name or ip address): 1.2.3.4
+```text
+Use cached CC address (1.2.3.4)? [Y/n]
+Additional CC server addresses (separate with space): yourtorhiddenservicedomain.onion cc.yourccserverdomain.com
 [!] Generating new certs...
 >> creating serial
 ...
@@ -37,7 +37,7 @@ CC server address (domain name or ip address): 1.2.3.4
 
 `1.2.3.4` should be the actual domain/IP address of your CC server, and it has to be reachable for your agents
 
-If your CC server had more than one names, add them in the prompt, this makes sure the generated cert works for all the names
+**If your CC server had more than one names, add them in the prompt, this makes sure the generated cert works for all the names**
 
 To run your CC server: `./emp3r0r`
 
@@ -63,15 +63,7 @@ TOR domain name:
 cc.onion
 ```
 
-When your hidden service is ready, you can build CC program like this:
-
-```bash
-❯ ./build.py cc
-CC server address (domain name or ip address): cc.onion
-[!] Generating new certs...
->> creating serial
-...
-```
+When your hidden service is ready, you can build CC program as mentioned in [Direct connection](#direct-connection-1)
 
 To run your CC server: `./emp3r0r`
 
@@ -103,7 +95,7 @@ location /emp3r0r {
 }
 ```
 
-To build CC, just change CC IP to your domain name (eg. cc.example.com)
+When your CDN and Nginx are ready, you can build CC program as mentioned in [Direct connection](#direct-connection-1)
 
 To run CC server with CDN support enabled:
 
@@ -117,7 +109,7 @@ To run CC server with CDN support enabled:
 
 Under `./core`, run `build.py` like this:
 
-```bash
+```text
 ❯ ./build.py agent
 CC server address (domain name or ip address): 1.2.3.4
 CC status indicator: https://github.com/path/to/your/indicator
