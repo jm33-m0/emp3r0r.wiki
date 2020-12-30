@@ -124,6 +124,8 @@ CC status indicator: https://github.com/path/to/your/indicator
 ...
 ```
 
+**One agent build can only be run on one target**, otherwise they will conflict
+
 `1.2.3.4` should be the actual domain/IP address of your CC server, and it has to be reachable for your agents
 
 indicator is important if you use direct connection, emp3r0r agent will keep the CC connection alive if the indicator tells it to,
