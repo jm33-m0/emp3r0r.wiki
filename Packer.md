@@ -1,7 +1,11 @@
-Pack your agent binary with
+<!-- vim-markdown-toc GFM -->
 
-- ELF runtime encryptor
-- ELF infector
+* [ELF runtime encryptor](#elf-runtime-encryptor)
+* [ELF infector](#elf-infector)
+* [upx](#upx)
+* [thanks](#thanks)
+
+<!-- vim-markdown-toc -->
 
 ## ELF runtime encryptor
 
