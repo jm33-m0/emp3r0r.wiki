@@ -8,6 +8,7 @@
     * [TOR](#tor)
     * [CDN](#cdn)
 * [Agent (runs on your targets)](#agent-runs-on-your-targets)
+    * [CC Indicator](#cc-indicator)
     * [Direct connection](#direct-connection-1)
     * [TOR](#tor-1)
     * [CDN](#cdn-1)
@@ -111,6 +112,16 @@ To run CC server with CDN support enabled:
 
 ## Agent (runs on your targets)
 
+### CC Indicator
+
+indicator is important if you use direct connection, emp3r0r agent will keep the CC connection alive if the indicator tells it to,
+when indicator tells agent that CC is not online, agent stops CC connection entirely, it turns to poll mode, only sends packets to the indicator
+
+so make your indicator less suspicious, for example, you can put a text file containing `emp3r0r` on github
+
+currently you **have to** write `emp3r0r` into the indicator file, as the agent checks for such text
+
+
 ### Direct connection
 
 Under `./core`, run `build.py` like this:
@@ -127,11 +138,6 @@ CC status indicator: https://github.com/path/to/your/indicator
 **One agent build can only be run on one target**, otherwise they will conflict
 
 `1.2.3.4` should be the actual domain/IP address of your CC server, and it has to be reachable for your agents
-
-indicator is important if you use direct connection, emp3r0r agent will keep the CC connection alive if the indicator tells it to,
-when indicator tells agent that CC is not online, agent stops CC connection entirely, it turns to poll mode, only sends packets to the indicator
-
-so make your indicator less suspicious, for example, you can put a text file containing `emp3r0r` on github
 
 To run agent with direct connection to CC server, just `./agent`, if you want more control:
 
