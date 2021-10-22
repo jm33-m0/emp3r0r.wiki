@@ -9,6 +9,9 @@
     * [CDN](#cdn)
 * [Agent (runs on your targets)](#agent-runs-on-your-targets)
     * [CC Indicator](#cc-indicator)
+    * [Agent proxy](#agent-proxy)
+    * [Auto proxy](#auto-proxy)
+    * [DoH server](#doh-server)
     * [Direct connection](#direct-connection-1)
     * [TOR](#tor-1)
     * [CDN](#cdn-1)
@@ -119,8 +122,22 @@ when indicator tells agent that CC is not online, agent stops CC connection enti
 
 so make your indicator less suspicious, for example, you can put a text file containing `emp3r0r` on github
 
-currently you **have to** write `emp3r0r` into the indicator file, as the agent checks for such text
+### Agent proxy
 
+You can specify (hardcode) a proxy address into your agent binary when using `build.py`
+
+If you didn't do that, use `./agent -proxy 'socks5://ip:port'` instead
+
+### Auto proxy
+
+Use UDP broadcasting to communicate and form proxy chain to gain Internet access.
+
+Can be disabled if you don't want the agent to send noisy UDP traffic
+ (you can adjust the time interval via `broadcast_interval_min` and `broadcast_interval_max` as well)
+
+### DoH server
+
+Use DNS over HTTPS in agent, to secure our DNS requests, you can opt out if this is not a concern or DoH is unavailable
 
 ### Direct connection
 
@@ -141,7 +158,7 @@ CC status indicator: https://github.com/path/to/your/indicator
 
 To run agent with direct connection to CC server, just `./agent`, if you want more control:
 
-```bash
+```
 ❯ ./agent -h
 Usage of ./agent:
   -cdnproxy string
