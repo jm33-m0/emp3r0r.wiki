@@ -91,7 +91,7 @@ agent -------> socks5 ------------------> CDN -----------> Nginx ----------> CC 
 Nginx config:
 
 ```conf
-# note path `/ws` matches the `wss://example.com/ws` URL
+# NOTE In `http://127.0.0.1:9000/ws`, `/ws` is hard coded in emp3r0r C2
 location /emp3r0r {
     proxy_pass http://127.0.0.1:9000/ws;
     proxy_redirect off;
@@ -189,5 +189,5 @@ Or if you want to use a different TOR proxy, type `./agent -proxy 'socks5://addr
 Same build proccess, use your domain name as CC IP
 
 ```bash
-./agent -cdnproxy "wss://example.com/ws"
+./agent -cdnproxy "wss://example.com/emp3r0r"
 ```
