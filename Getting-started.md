@@ -33,7 +33,7 @@ Currently, emp3r0r supports:
 Under `./core`, run `build.py` like this:
 
 ```text
-❯ ./build.py cc
+❯ ./build.py --target cc
 Clean everything and start over? [Y/n] y
 CC server address (domain name or ip address): 1.2.3.4
 Additional CC server addresses (separate with space): cc.onion cc.yourccserverdomain.com
@@ -145,7 +145,7 @@ Use DNS over HTTPS in agent, to secure our DNS requests, you can opt out if this
 Under `./core`, run `build.py` like this:
 
 ```text
-❯ ./build.py agent
+❯ ./build.py --target agent
 CC server address (domain name or ip address): 1.2.3.4
 CC status indicator: https://github.com/path/to/your/indicator
 [!] Generating new certs...
