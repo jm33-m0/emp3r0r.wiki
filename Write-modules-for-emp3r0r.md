@@ -2,9 +2,9 @@
 
 ## Vaccine
 
-Perhaps you have noticed a module called [`vaccine`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/vaccine) in emp3r0r, `vaccine` serves a special purpose, which is serving statically-linked binaries for emp3r0r agents, that I call `utils`.
+Perhaps you have already noticed a module called [`vaccine`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/vaccine) in emp3r0r, `vaccine` serves a special purpose, which is [providing statically-linked binaries for emp3r0r agents](https://github.com/jm33-m0/emp3r0r/blob/ba43fd244c7baa2a68b60ecbfa0b60a46e464c63/core/lib/data/def.go#L63).
 
-You don't need to do anything specific, when emp3r0r C2 starts, it automatically packs whatever in [`vaccine`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/vaccine) and host it for agents to download. Once installed on a target host, you can run the binaries (or scripts, as long as it runs) in `interactive_shell`, as if they were installed via normal means.
+You don't need to do anything specific, when emp3r0r C2 starts, it automatically packs whatever in [`vaccine`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/vaccine) and hosts it for agents to download. Once installed on a target host, you can run the binaries (or scripts, as long as they run) in `interactive_shell`, as if they were installed via normal means.
 
 Also, I have implemented a compressed static `bash` binary in emp3r0r agents, it's embedded in `agent` binary and is extracted in runtime. This Bash shell is pre-configured, and is fully capable of doing anything that your system Bash can do. You can use the Bash shell after selecting a target.
 
@@ -24,7 +24,7 @@ Use cases including:
 
 ### First
 
-The first thing to do is, of course, to get your executable(s) to **run on target hosts without error**. If you have error peeked into Metasploit Framework's code, you would notice that their "local exploits" are either compiled on target host or locally, both are tricky if you decide to write your own modules.
+The first thing to do is, of course, to get your executable(s) to **run on target hosts without error**. If you have ever peeked into Metasploit Framework's code, you would notice that their "local exploits" are either compiled on target host or locally, both are tricky if you decide to write your own modules.
 
 The reasons?
 
@@ -83,17 +83,25 @@ Internally, it's parsed as this
 
 ```go
 type ModConfig struct {
-	Name          string `json:"name"`        // Display as this name
-	Exec          string `json:"exec"`        // Run this executable file
-	Platform      string `json:"platform"`    // targeting which OS? Linux/Windows
-	IsInteractive bool   `json:"interactive"` // whether run as a shell or not, eg. python, bettercap
-	Author        string `json:"author"`      // by whom
-	Date          string `json:"date"`        // when did you write it
-	Comment       string `json:"comment"`     // describe your module in one line
+    Name          string `json:"name"`        // Display as this name
+    Exec          string `json:"exec"`        // Run this executable file
+    Platform      string `json:"platform"`    // targeting which OS? Linux/Windows
+    IsInteractive bool   `json:"interactive"` // whether run as a shell or not, eg. python, bettercap
+    Author        string `json:"author"`      // by whom
+    Date          string `json:"date"`        // when did you write it
+    Comment       string `json:"comment"`     // describe your module in one line
 
-	// option: [value, help]
-	// eg.
-	// "option you see in emp3r0r console": ["a parameter of your module", "describe how to use this parameter"]
-	Options map[string][]string `json:"options"`
+    // option: [value, help]
+    // eg.
+    // "option you see in emp3r0r console": ["a parameter of your module", "describe how to use this parameter"]
+    Options map[string][]string `json:"options"`
 }
 ```
+
+`interactive` means your module is supposed to provide a terminal UI, such as `bash`, `htop`, `bettercap`
+
+To load a module, you need to create a directory under `./core/modules`, and put `config.json` there. When emp3r0r C2 starts, it automatically searches `config.json` and loads the modules
+
+### Use your module
+
+In emp3r0r console, type `search <query>` to find the module you need, then `use <module_name>` to get started
