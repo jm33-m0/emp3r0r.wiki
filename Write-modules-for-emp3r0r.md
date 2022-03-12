@@ -46,11 +46,43 @@ It works unless your modules require additional utilities, such as `jq`, `nmap`,
 
 #### Python
 
-Follow `pyinstaller`'s instructions, I suggest compile `python` with musl libc first.
+You have two options, one is to use `pyinstaller`, the other is to use the experimental built-in `python3.9` environment
+
+Try `which python` on target host, if it shows a python version from emp3r0r's `vaccine` directory, you are good to go!
+
+On C2 side, write your module like this:
+
+`config.json`:
+```jsonc
+{
+    "name": "your_module",
+    "exec": "your_script.py",
+    "platform": "Linux",
+    "interactive": false, // or true, if you want interactive shell
+    "author": "you",
+    "date": "2022-03-09",
+    "comment": "Describe your module",
+    "options": {
+        "paramter1": ["value1", "run with this option"]
+    }
+}
+```
+
+`your_script.py`:
+
+```python
+#!/usr/bin/env python
+# this shebang should find you the python interpreter that comes with emp3r0r
+# if not, it can bring you the system python, it's your call which one to use
+
+printf("hello world!")
+```
+
+[`python3.9.tar.xz`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/vaccine) includes basic python libs, but it's usually not sufficient. If you need more python packages, you can replace the archive with your own (that you have configured to include your dependencies)
 
 #### Go
 
-Recommended, turn off `CGO` unless you know what you are doing
+Turn off `CGO` unless you know what you are doing
 
 #### Rust, C, CPP
 
@@ -105,3 +137,5 @@ To load a module, you need to create a directory under `./core/modules`, and put
 ### Use your module
 
 In emp3r0r console, type `search <query>` to find the module you need, then `use <module_name>` to get started
+
+If your module has configurable options (like Metasploit modules), you can use `set option value` to set them, **all these options will be passed to your executable as environment variables**, be sure to receive them!
