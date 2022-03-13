@@ -54,7 +54,7 @@ Start with [`py_info`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modul
 
 All built-in packages are working fine, site-packages include:
 
-```
+```python
 appdirs==1.4.4
 beautifulsoup4==4.10.0
 bs4==0.0.1
