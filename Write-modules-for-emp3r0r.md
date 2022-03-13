@@ -50,6 +50,40 @@ You have two options, one is to use `pyinstaller`, the other is to use the exper
 
 Try `which python` on target host, if it shows a python version from emp3r0r's `vaccine` directory, you are good to go!
 
+Start with [`py_info`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/py_info) module.
+
+All built-in packages are working fine, site-packages include:
+
+```
+beautifulsoup4
+bs4
+cachecontrol
+CacheControl
+certifi
+charset_normalizer
+colorama
+contextlib2
+distlib
+google
+html5lib
+idna
+lockfile
+mysql
+mysql_connector_python
+mysqlx
+packaging
+pep517
+pip
+progress
+protobuf
+requests
+retrying
+soupsieve
+toml
+urllib3
+webencodings
+```
+
 On C2 side, write your module like this:
 
 `config.json`:
