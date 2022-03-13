@@ -55,33 +55,30 @@ Start with [`py_info`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modul
 All built-in packages are working fine, site-packages include:
 
 ```
-beautifulsoup4
-bs4
-cachecontrol
-CacheControl
-certifi
-charset_normalizer
-colorama
-contextlib2
-distlib
-google
-html5lib
-idna
-lockfile
-mysql
-mysql_connector_python
-mysqlx
-packaging
-pep517
-pip
-progress
-protobuf
-requests
-retrying
-soupsieve
-toml
-urllib3
-webencodings
+appdirs==1.4.4
+beautifulsoup4==4.10.0
+bs4==0.0.1
+CacheControl==0.12.10
+certifi==2021.10.8
+charset-normalizer==2.0.12
+colorama==0.4.4
+contextlib2==21.6.0
+distlib==0.3.3
+html5lib==1.1
+idna==3.3
+lockfile==0.12.2
+mysql-connector-python==8.0.28
+packaging==20.9
+pep517==0.12.0
+progress==1.6
+protobuf==3.19.4
+requests==2.27.1
+retrying==1.3.3
+six==1.16.0
+soupsieve==2.3.1
+toml==0.10.2
+urllib3==1.26.8
+webencodings==0.5.1
 ```
 
 On C2 side, write your module like this:
