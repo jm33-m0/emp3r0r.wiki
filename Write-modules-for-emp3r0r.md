@@ -40,79 +40,15 @@ What about compiling on target hosts? Seriously, don't do that shit, you are an 
 
 Here are some suggestions, depending on what language you choose to write your modules.
 
+#### Python
+
+You have two options, one is to use `pyinstaller`, the other is to use the built-in `python3.9` environment
+
+For details, see [Write modules in python3.9](https://github.com/jm33-m0/emp3r0r/wiki/Write-modules-in-python3.9)
+
 #### Bash
 
 It works unless your modules require additional utilities, such as `jq`, `nmap`, `nc`, anyway, make sure they exist, if not, consider adding them to `vaccine` module
-
-#### Python
-
-You have two options, one is to use `pyinstaller`, the other is to use the experimental built-in `python3.9` environment
-
-Try `which python` on target host, if it shows a python version from emp3r0r's `vaccine` directory, you are good to go!
-
-Start with [`py_info`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/py_info) module.
-
-All built-in packages are working fine, site-packages include:
-
-```
-Package                Version
----------------------- ---------
-appdirs                1.4.4
-beautifulsoup4         4.10.0
-bs4                    0.0.1
-CacheControl           0.12.10
-certifi                2021.10.8
-charset-normalizer     2.0.12
-colorama               0.4.4
-contextlib2            21.6.0
-distlib                0.3.3
-html5lib               1.1
-idna                   3.3
-lockfile               0.12.2
-mysql-connector-python 8.0.28
-packaging              20.9
-pep517                 0.12.0
-pip                    22.0.4
-progress               1.6
-protobuf               3.19.4
-requests               2.27.1
-retrying               1.3.3
-six                    1.16.0
-soupsieve              2.3.1
-toml                   0.10.2
-urllib3                1.26.8
-webencodings           0.5.1
-```
-
-On C2 side, write your module like this:
-
-`config.json`:
-```jsonc
-{
-    "name": "your_module",
-    "exec": "your_script.py",
-    "platform": "Linux",
-    "interactive": false, // or true, if you want interactive shell
-    "author": "you",
-    "date": "2022-03-09",
-    "comment": "Describe your module",
-    "options": {
-        "paramter1": ["value1", "run with this option"]
-    }
-}
-```
-
-`your_script.py`:
-
-```python
-#!/usr/bin/env python
-# this shebang should find you the python interpreter that comes with emp3r0r
-# if not, it can bring you the system python, it's your call which one to use
-
-printf("hello world!")
-```
-
-[`python3.9.tar.xz`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/vaccine) includes basic python libs, but it's usually not sufficient. If you need more python packages, you can replace the archive with your own (that you have configured to include your dependencies)
 
 #### Go
 
