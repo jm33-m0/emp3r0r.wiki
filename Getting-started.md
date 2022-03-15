@@ -112,7 +112,7 @@ When this option is enabled, agents will request the pre-configured URL, expecti
 
 ### Agent proxy
 
-You can specify (hardcode) a proxy address into your agent binary when using `build.py`
+You can specify (hardcode) a proxy address into your agent binary when using `gen_agent`
 
 If you didn't do that, use `./agent -proxy 'socks5://ip:port'` instead
 
