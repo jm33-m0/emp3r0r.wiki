@@ -76,6 +76,8 @@ import pwn # or whatever packages you have installed
 
 emp3r0r's python version is `3.9.7`, therefore I suggest doing `pip install` with the exact same version of python, to avoid compatibility issues. If you don't know how to run a different version of python on your system, check [pyenv](https://github.com/pyenv/pyenv/).
 
+**Compress your dependencies** with `tar --exclude="*.pyc" --exclude="__pycache__" -cJvpf libs.tar.xz libs`, `libs.tar.xz` will be automatically unarchived when loading your module. Note that you have to use the exact file names as shown in the `tar` command.
+
 ### User options
 
 Your module might need some runtime variables, for example an RCE exploit needs a target option. To add options to your module, write `config.json` like this:
