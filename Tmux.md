@@ -10,6 +10,7 @@ emp3r0r utilizes [tmux](https://github.com/tmux/tmux/wiki) to provide terminal u
 | <kbd>C-x</kbd> + <kbd>,</kbd>          | Rename tab                                                        |
 | <kbd>C-x</kbd> + <kbd>$</kbd>          | Rename session                                                    |
 | <kbd>C-x</kbd> + <kbd>q</kbd>          | Show pane index numbers, press number key to switch               |
+| <kbd>C-x</kbd> + <kbd>z</kbd>          | Maximize pane, use this feature when pane is too small to use     |
 | <kbd>C-x</kbd> + <kbd>Enter</kbd>      | Enter "copy mode", press <kbd>Ctrl</kbd> + <kbd>s</kbd> to search |
 
 You can edit `.tmux.conf` to customize your experience
