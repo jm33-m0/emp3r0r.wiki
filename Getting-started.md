@@ -11,7 +11,7 @@ Currently, emp3r0r supports:
 
 Currently only x86_64 Linux is supported.
 
-## Build CC
+## Configure C2 server and start C2 UI
 
 Download the latest release from [https://github.com/jm33-m0/emp3r0r/releases](https://github.com/jm33-m0/emp3r0r/releases), `emp3r0r-vX.X.X.tar.xz` is the one to download.
 
@@ -88,7 +88,7 @@ To run CC server with CDN support enabled:
 
 # Agent (runs on your targets)
 
-## Build agents
+## Generate agents
 
 ### Generate an agent binary for a target
 
