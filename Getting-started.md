@@ -9,11 +9,13 @@ Currently, emp3r0r supports:
 - Connection through CDN using websocket, no external program needed
 - Connection through upstream proxy server (HTTP, SOCKS, etc.)
 
+Currently only x86_64 Linux is supported.
+
 ## Build CC
 
-Under `./core`, run `./emp3r0r`, and follow on-screen instructions.
+Download the latest release from [https://github.com/jm33-m0/emp3r0r/releases](https://github.com/jm33-m0/emp3r0r/releases), `emp3r0r-vX.X.X.tar.xz` is the one to download.
 
-In "additional CC server addresses" prompt, you can add multiple CC server addresses at once
+Extract all files, run `./emp3r0r`, and follow on-screen instructions.
 
 If you intend to make the server certificate valid for multiple domains/IPs (for example, a TOR domain and a normal domain), you can do that by adding multiple C2 addresses when prompted.
 
