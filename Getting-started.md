@@ -17,11 +17,13 @@ Download the latest release from [https://github.com/jm33-m0/emp3r0r/releases](h
 
 Extract all files, run `./emp3r0r`, and follow on-screen instructions.
 
+On the first run, `emp3r0r` launcher script will generate CA and C2 server certificates, you will need to input desired C2 server names, they will be used by agents for server identification. If you plan to use your C2 server for more than one IPs or domains, you should input them like `example.com 192.168.0.1 TOROnionSiteName.onion`
+
 If you intend to make the server certificate valid for multiple domains/IPs (for example, a TOR domain and a normal domain), you can do that by adding multiple C2 addresses when prompted.
 
 ## Direct connection (HTTP2 via TLS)
 
-After running `./emp3r0r`, the C2 binary will be built if non-existent, and then emp3r0r interface should be brought up, with several tmux panes pre-opened and titled.
+After running `./emp3r0r`, emp3r0r C2 interface should be brought up, with several tmux panes pre-opened and titled.
 
 Type `help` to get started.
 
