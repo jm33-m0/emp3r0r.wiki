@@ -15,7 +15,12 @@ Currently only x86_64 Linux is supported.
 
 Download the latest release from [https://github.com/jm33-m0/emp3r0r/releases](https://github.com/jm33-m0/emp3r0r/releases), `emp3r0r-vX.X.X.tar.xz` is the one to download.
 
-Extract all files, run `./emp3r0r`, and follow on-screen instructions.
+Extract all files, run `./emp3r0r --install` to install emp3r0r to your system. By default it installs to `/usr/local/lib/emp3r0r`, while the launcher `./emp3r0r` itself is copied to `/usr/local/bin`, meaning the `PREFIX` variable is set to `/usr/local`.
+
+If you wish to install emp3r0r to different locations, just run `PREFIX=/usr ./emp3r0r --install`, substitute `/usr` with the directory you want to use. Typically, when installing as a user managed software, you are supposed to use `/usr/local`
+, to make it easier to maintain. If you install emp3r0r from a `deb` package or something similar, it will install to `/usr`.
+
+After successful installation, you should be able to execute `emp3r0r` from your current shell, the C2 UI will show if you have [`tmux`](https://github.com/jm33-m0/emp3r0r/wiki/Tmux) installed.
 
 On the first run, `emp3r0r` launcher script will generate CA and C2 server certificates, you will need to input desired C2 server names, they will be used by agents for server identification. If you plan to use your C2 server for more than one IPs or domains, you should input them like `example.com 192.168.0.1 TOROnionSiteName.onion`
 
@@ -23,9 +28,7 @@ If you intend to make the server certificate valid for multiple domains/IPs (for
 
 ## Direct connection (HTTP2 via TLS)
 
-After running `./emp3r0r`, emp3r0r C2 interface should be brought up, with several tmux panes pre-opened and titled.
-
-Type `help` to get started.
+There's nothing to configure, when C2 is started, type `gen_agent` to generate an agent binary, follow on-screen instructions.
 
 ## TOR
 
@@ -47,9 +50,9 @@ TOR domain name:
 cc.onion
 ```
 
-When your hidden service is ready, you can build CC program as mentioned in [Build CC](#build-cc)
+When generating C2 server certificate, make sure you include the onion address.
 
-To run your CC server: `./emp3r0r`
+To generate an agent that uses the onion address as C2, type `gen_agent` and set C2 address accordingly.
 
 ## CDN
 
@@ -80,12 +83,12 @@ location /emp3r0r {
 }
 ```
 
-When your CDN and Nginx are ready, you can build CC program as mentioned in [Build CC](#build-cc)
+Likewise, make sure the C2 address is set when generating certificates and when using `gen_agent`.
 
 To run CC server with CDN support enabled:
 
 ```bash
-./cc -cdn2proxy 9000 # 9000 is the listening port of websocket server
+emp3r0r -cdn2proxy 9000 # 9000 is the listening port of websocket server
 ```
 
 # Agent (runs on your targets)
@@ -160,13 +163,15 @@ I recommend hardcode these variables when using `gen_agent`.
 
 ## TOR
 
-Likewise, build the agent with onion domain name as CC IP
+Likewise, build the agent with onion domain name as CC host.
 
 To run agent, you have to run TOR proxy first, I have a [static tor binary](https://github.com/jm33-m0/emp3r0r/tree/master/tor) for you
 
 On your target, run `./agent`, it will automatically use TOR proxy (`socks5://127.0.0.1:9050`)
 
 Or if you want to use a different TOR proxy, type `./agent -proxy 'socks5://addr:port'`
+
+I recommend hardcode the proxy address when using `gen_agent`.
 
 ## CDN
 
