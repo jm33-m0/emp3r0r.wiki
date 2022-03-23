@@ -97,11 +97,9 @@ emp3r0r -cdn2proxy 9000 # 9000 is the listening port of websocket server
 
 ### Generate an agent binary for a target
 
-**One agent build can only be run on one target**, otherwise they will conflict
-
 In emp3r0r's console, type `gen_agent` to build agent binaries, follow on-screen instructions.
 
-Run the generated agent binary (under `./core/build`) on target host.
+Run the generated agent binary (under `~/.emp3r0r`) on target host.
 
 ### Upgrade agent on a target
 
