@@ -102,7 +102,7 @@ type ModConfig struct {
 
 `interactive` means your module is supposed to provide a terminal UI, such as `bash`, `htop`, `bettercap`
 
-To load a module, you need to create a directory under `./core/modules`, and put `config.json` there. When emp3r0r C2 starts, it automatically searches `config.json` and loads the modules
+To load a module, you need to create a directory under `~/.emp3r0r/modules`, and put `config.json` there. When emp3r0r C2 starts, it automatically searches `config.json` and loads the modules
 
 ### Use your module
 
