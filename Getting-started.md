@@ -35,7 +35,7 @@ There's nothing to configure, when C2 is started, type `gen_agent` to generate a
 
 [Shadowsocks](https://github.com/shadowsocks/go-shadowsocks2) is well-known by users living under heavily-censored Internet (China, Iran, etc). It basically erases everything that can be used as identifier of its traffic, in other words, it tries to defeat [DPI](https://en.wikipedia.org/wiki/Deep_packet_inspection). When you enable Shadowsocks in your emp3r0r agent, the C2 traffic will appear as encrypted TCP traffic, completely random and hard to find by traffic monitoring systems.
 
-### [KCP](https://github.com/xtaci/kcp-go)
+### KCP
 
 [KCP](https://github.com/xtaci/kcp-go) exists to optimize your connection quality, as it says on its homepage
 
