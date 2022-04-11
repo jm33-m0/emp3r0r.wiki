@@ -5,8 +5,9 @@ This program includes a terminal UI, allowing you to navigate through emp3r0r's 
 Currently, emp3r0r supports:
 
 - Direct agent to CC connection using HTTP2
+- Connection through Shadowsocks with optional KCP (convert TCP to UDP) support
+- Connection through CDN using Websocket, no external program needed
 - Connection through TOR via external TOR proxy
-- Connection through CDN using websocket, no external program needed
 - Connection through upstream proxy server (HTTP, SOCKS, etc.)
 
 Currently only x86_64 Linux is supported.
@@ -29,6 +30,24 @@ If you intend to make the server certificate valid for multiple domains/IPs (for
 ## Direct connection (HTTP2 via TLS)
 
 There's nothing to configure, when C2 is started, type `gen_agent` to generate an agent binary, follow on-screen instructions.
+
+## Shadowsocks (Obfuscated TCP)
+
+[Shadowsocks](https://github.com/shadowsocks/go-shadowsocks2) is well-known by users living under heavily-censored Internet (China, Iran, etc). It basically erases everything that can be used as identifier of its traffic, in other words, it tries to defeat [DPI](https://en.wikipedia.org/wiki/Deep_packet_inspection). When you enable Shadowsocks in your emp3r0r agent, the C2 traffic will appear as encrypted TCP traffic, completely random and hard to find by traffic monitoring systems.
+
+### [KCP](https://github.com/xtaci/kcp-go)
+
+[KCP](https://github.com/xtaci/kcp-go) exists to optimize your connection quality, as it says on its homepage
+
+> Millions of devices(from low-end MIPS routers to high-end servers) have deployed kcp-go powered program in a variety of forms like online games, live broadcasting, file synchronization and network acceleration.
+
+Seems quite useful for C2s as well, doesn't it?
+
+KCP converts C2 traffic to UDP and encrypt/obfuscate it just like Shadowsocks does. When UDP is not restricted in your target network, KCP can dramatically improve the C2 connection quality, and as a bonus, be stateless (a key feature of UDP).
+
+KCP can be optionally enabled when you enable Shadowsocks.
+
+emp3r0r will generate randomized Shadowsocks configs for you automatically.
 
 ## TOR
 
