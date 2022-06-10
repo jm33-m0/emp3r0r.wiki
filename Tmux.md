@@ -14,3 +14,7 @@ emp3r0r utilizes [tmux](https://github.com/tmux/tmux/wiki) to provide terminal u
 | <kbd>C-x</kbd> + <kbd>Enter</kbd>      | Enter "copy mode", press <kbd>Ctrl</kbd> + <kbd>s</kbd> to search |
 
 You can edit `.tmux.conf` to customize your experience
+
+In tmux, if you want to select something just hold <kbd>Shift</kbd> key and use your mouse.
+
+If you want to scroll up and down, normally you can just use your mouse. When mouse doesn't work with your terminal, you need to press <kbd>Ctrl</kbd> + <kbd>x</kbd> and then <kbd>Enter</kbd>, now arrows keys should work.
