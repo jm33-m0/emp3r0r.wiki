@@ -60,6 +60,8 @@ Assuming your hidden service is configured as:
 ```conf
 # /etc/tor/torrc
 HiddenServiceDir /var/lib/tor/hidden_service/
+# assuming 8000 is C2 port
+# do NOT change 443 to other port numbers
 HiddenServicePort 443 127.0.0.1:8000
 ```
 TOR domain name:
