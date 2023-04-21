@@ -144,16 +144,34 @@ If you didn't do that, use `./agent -proxy 'socks5://ip:port'` instead
 
 ### Auto proxy
 
-Use UDP broadcasting to communicate and form proxy chain to gain Internet access.
+Use UDP broadcasting to communicate and form proxy chain to gain Internet access (so they can connect back to C2).
 
 Can be disabled if you don't want the agent to send noisy UDP traffic
  (you can adjust the time interval via `broadcast_interval_min` and `broadcast_interval_max` as well)
 
-### Reverse proxy
+### Bring agents to C2
 
 This is not a build-time option, but since I have mentioned auto-proxy, I will explain this as well.
 
 This works like `ssh -R`, one connected agent initiates a connection towards another agent (that cannot send outbound traffic), and use that connection to provide SOCKS5 proxy for target agent so it can reach C2.
+
+```text
+emp3r0r @local (run_proxy) > use bring2cc
+2023/04/21 10:47:04 Using module "bring2cc"
+Bring a target host to CC by connecting to it first (target host must have agent installed)
+
++--------+----------------------+----------+
+| OPTION |         HELP         |  VALUE   |
++--------+----------------------+----------+
+| module | Selected module      | bring2cc |
++--------+----------------------+----------+
+| target | Selected target      | <blank>  |
++--------+----------------------+----------+
+| addr   | Target host to proxy | <blank>  |
+|        | , we will connect to |          |
+|        |  it and proxy it out |          |
++--------+----------------------+----------+
+```
 
 ## DoH server
 
