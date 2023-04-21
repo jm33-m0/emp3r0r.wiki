@@ -2,7 +2,7 @@
 
 ## How it works
 
-Launch a SOCKS5 proxy server with random username/password on agent side, then map its port (TCP only) back to CC. Assuming your CC can be reached by IP address `1.2.3.4`, the resulting proxy config URL will be `socks5://username:password@1.2.3.4:port`. You can use this proxy to access network resources on agent side.
+Launch a SOCKS5 proxy server with random username/password on agent side, then map its port (TCP only) back to CC. Assuming your CC can be reached via IP address `1.2.3.4`, the resulting proxy config URL will be `socks5://username:password@1.2.3.4:port`. You can use this proxy to access network resources on agent side.
 
 ## How to use it
 
