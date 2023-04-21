@@ -193,4 +193,4 @@ Or if you want to use a different TOR proxy, set a proxy when using `gen_agent`
 
 Same build proccess, use your domain name as CC IP
 
-Set CDN proxy to something like `wss://example.com/emp3r0r when using `gen_agent`.
+Set CDN proxy to something like `wss://example.com/emp3r0r` when using `gen_agent`.
