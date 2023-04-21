@@ -128,7 +128,7 @@ When the target is connected, type `upgrade_agent`, the target will reconnect wi
 
 ## Configurable options
 
-## CC Indicator
+### CC Indicator
 
 This is a URL that works like Windows's [NCSI](http://www.msftncsi.com/ncsi.txt) connectivity check, it's designed to hide the actual C2 traffic.
 
@@ -171,7 +171,7 @@ Bring a target host to CC by connecting to it first (target host must have agent
 +--------+----------------------+----------+
 ```
 
-## DoH server
+### DoH server
 
 Use DNS over HTTPS in agent, to secure our DNS requests, you can opt out if this is not a concern or DoH is unavailable
 
