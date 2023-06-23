@@ -4,13 +4,13 @@ This program includes a terminal UI, allowing you to navigate through emp3r0r's 
 
 Currently, emp3r0r supports:
 
-- Direct agent to CC connection using HTTP2
+- Direct agent to CC connection using HTTP2 via TLS
 - Connection through Shadowsocks with optional KCP (convert TCP to UDP) support
 - Connection through CDN using Websocket, no external program needed
 - Connection through TOR via external TOR proxy
 - Connection through upstream proxy server (HTTP, SOCKS, etc.)
 
-Currently only x86_64 Linux is supported.
+Supported platforms: All CPU architectures that Go supports on Linux, and `386` / `amd64` on Windows.
 
 ## Configure C2 server and start C2 UI
 
@@ -187,7 +187,7 @@ To run agent, you have to run TOR proxy first, I have a [static tor binary](http
 
 On your target, run `./agent`, it will automatically use TOR proxy (`socks5://127.0.0.1:9050`)
 
-Or if you want to use a different TOR proxy, set a proxy when using `gen_agent`
+Or if you want to use a different TOR proxy, set a C2 transport proxy when using `gen_agent`
 
 ## CDN
 
