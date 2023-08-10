@@ -194,3 +194,11 @@ Or if you want to use a different TOR proxy, set a C2 transport proxy when using
 Same build proccess, use your domain name as CC IP
 
 Set CDN proxy to something like `wss://example.com/emp3r0r` when using `gen_agent`.
+
+## Command line options and environment variables
+
+- `VERBOSE=true` to enable logging for agent
+- `PERSISTENT=true` to prevent self-deleting
+- `ELVSH=TRUE` to run agent binary as interactive `elvsh` shell
+- `REPLACE_AGENT=true` or `-replace` to replace existing agent process (if applicable)
+- `-version` to view agent version
