@@ -17,6 +17,6 @@ You can edit `.tmux.conf` to customize your experience.
 
 Execute `tmux kill-session -t emp3r0r` to kill C2 server if something goes wrong, this command will clean up all tmux panes/windows.
 
-In tmux, if you want to **select/copy** something just hold <kbd>Shift</kbd> key and use your mouse.
+In tmux, if you want to **select/copy** something just hold <kbd>Shift</kbd> key and use your mouse. Sometimes you may need to zoom in to copy the whole line, use <kbd>C-x</kbd> + <kbd>z</kbd> to do that.
 
 If you want to scroll up and down, normally you can just use your mouse. When mouse doesn't work with your terminal, you need to press <kbd>Ctrl</kbd> + <kbd>x</kbd> and then <kbd>Enter</kbd>, now arrows keys should work.
