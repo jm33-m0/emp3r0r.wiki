@@ -2,7 +2,6 @@
 
 This feature works like "teamserver" that can be found in other C2 frameworks, but very limitted.
 
-- Both server and client are required to be online when agent tries connection (this will be addressed in the future)
 - Only one single client is allowed
 - Due to the nature of SSH protocol, currently it only works when C2 service is on TCP ports
 
