@@ -1,8 +1,8 @@
 # Intro
 
-This feature works like "teamserver" that can be found in other C2 frameworks, but very limitted.
+This feature works like "teamserver" that can be found in other C2 frameworks, but very limited.
 
-- Only one single client is allowed
+- One client can make no more than one SSH port forwarding session
 - Due to the nature of SSH protocol, currently it only works when C2 service is on TCP ports
 
 # How to
