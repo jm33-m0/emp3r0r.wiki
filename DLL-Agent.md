@@ -78,3 +78,5 @@ Build and run it:
 $env:VERBOSE='true' # enable logging so you know the agent is running
 .\rundll.exe -func main -dll emp3r0r.dll
 ```
+
+You can also invoke the DLL using `rundll32.exe emp3r0r.dll main`, but you probably won't see any output even if `VERBOSE` is set to `true`.
