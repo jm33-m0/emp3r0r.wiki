@@ -16,6 +16,8 @@ func main() {
 
 This should export function `main` to make it callable.
 
+You will need at least mingw and Go environment installed on your Windows machine to build the DLL.
+
 Build the agent DLL on Windows host, with the following command:
 
 ```
