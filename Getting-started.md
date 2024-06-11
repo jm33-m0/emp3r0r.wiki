@@ -120,7 +120,9 @@ emp3r0r -cdn2proxy 9000 # 9000 is the listening port of websocket server
 
 In emp3r0r's console, type `use gen_agent` to build agent binaries, follow on-screen instructions:
 
-Configure the options to meet your needs using `set <opt> <value>` command.
+- Configure the options to meet your needs using `set <opt> <value>` command.
+- Typically you will need to modify `cc_host` to desired value, for example `set cc_host my_cc.com`, port is **not needed** since it's randomly generated (can be adjusted via `emp3r0r.json`)
+- After done with configurations, type `run` to generate the agent binary
 
 Run the generated agent binary (under `~/.emp3r0r`) on target host.
 
