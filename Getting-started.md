@@ -29,9 +29,13 @@ On the first run, `emp3r0r` launcher script will generate CA and C2 server certi
 
 If you intend to make the server certificate valid for multiple domains/IPs (for example, a TOR domain and a normal domain), you can do that by adding multiple C2 addresses when prompted.
 
+## Generate agent executable
+
+Type `use gen_agent` to enter agent builder, then use `set <option> <value>` to customize build options.
+
 ## Direct connection (HTTP2 via TLS)
 
-There's nothing to configure, when C2 is started, type `gen_agent` to generate an agent binary, follow on-screen instructions.
+This is the default C2 transport.
 
 ## Shadowsocks (Obfuscated TCP)
 
