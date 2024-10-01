@@ -14,6 +14,8 @@ Supported platforms: All CPU architectures that Go supports on Linux, and `386` 
 
 ## Configure C2 server and start C2 UI
 
+You can `git clone` and use `./emp3r0r --release` to build your own release (Go environment must be installed), or: 
+
 Download the latest release from [https://github.com/jm33-m0/emp3r0r/releases](https://github.com/jm33-m0/emp3r0r/releases), `emp3r0r-vX.X.X.tar.xz` is the one to download.
 
 Extract all files, run `./emp3r0r --install` to install emp3r0r to your system. By default it installs to `/usr/local/lib/emp3r0r`, while the launcher `./emp3r0r` itself is copied to `/usr/local/bin`, meaning the `PREFIX` variable is set to `/usr/local`.
