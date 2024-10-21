@@ -1,7 +1,3 @@
-Here’s the Chinese Simplified version of the document:
-
----
-
 ## 概述
 **emp3r0r** 是一个C2框架，允许通过终端UI远程管理目标（agent）。它支持多种传输机制进行安全通信。
 
@@ -206,7 +202,3 @@ upgrade_agent
   ```bash
   set cc_host wss://yourcdn.com/emp3r0r
   ```
-
----
-
-此版本保留了原文中的所有细节和信息，并根据您的需求调整了标题层级，翻译成了简体中文。如果有任何进一步的修改需求，请告诉我！
