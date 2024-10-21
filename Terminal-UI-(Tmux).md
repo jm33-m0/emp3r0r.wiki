@@ -1,22 +1,34 @@
-emp3r0r utilizes [tmux](https://github.com/tmux/tmux/wiki) to provide terminal user interface, it's important to know some key bindings
+## tmux Key Bindings
+
+`emp3r0r` utilizes [tmux](https://github.com/tmux/tmux/wiki) to provide a terminal user interface. Familiarizing yourself with the following key bindings is important for efficient navigation:
 
 | Key Binding                            | Description                                                       |
 |----------------------------------------|-------------------------------------------------------------------|
-| <kbd>C-x</kbd> + <kbd>-</kbd>          | Split vertically                                                  |
-| <kbd>C-x</kbd> + <kbd>_</kbd>          | Split horizontally                                                |
-| <kbd>C-x</kbd> + <kbd>x</kbd>          | Kill current pane                                                 |
-| <kbd>C-x</kbd> + <kbd>c</kbd>          | New tab                                                           |
-| <kbd>C-x</kbd> + <kbd>[1,2,3...]</kbd> | Switch to tab that's indexed as [1, 2, 3]                         |
-| <kbd>C-x</kbd> + <kbd>,</kbd>          | Rename tab                                                        |
-| <kbd>C-x</kbd> + <kbd>$</kbd>          | Rename session                                                    |
-| <kbd>C-x</kbd> + <kbd>q</kbd>          | Show pane index numbers, press number key to switch               |
-| <kbd>C-x</kbd> + <kbd>z</kbd>          | Maximize pane, use this feature when pane is too small to use     |
-| <kbd>C-x</kbd> + <kbd>Enter</kbd>      | Enter "copy mode", press <kbd>Ctrl</kbd> + <kbd>s</kbd> to search |
+| <kbd>C-x</kbd> + <kbd>-</kbd>          | Split the current pane vertically                                 |
+| <kbd>C-x</kbd> + <kbd>_</kbd>          | Split the current pane horizontally                               |
+| <kbd>C-x</kbd> + <kbd>x</kbd>          | Kill the current pane                                            |
+| <kbd>C-x</kbd> + <kbd>c</kbd>          | Create a new tab                                                 |
+| <kbd>C-x</kbd> + <kbd>[1,2,3...]</kbd> | Switch to the tab indexed as [1, 2, 3, ...]                     |
+| <kbd>C-x</kbd> + <kbd>,</kbd>          | Rename the current tab                                           |
+| <kbd>C-x</kbd> + <kbd>$</kbd>          | Rename the current session                                       |
+| <kbd>C-x</kbd> + <kbd>q</kbd>          | Show pane index numbers; press the corresponding number key to switch |
+| <kbd>C-x</kbd> + <kbd>z</kbd>          | Maximize the current pane; use this when the pane is too small   |
+| <kbd>C-x</kbd> + <kbd>Enter</kbd>      | Enter "copy mode"; press <kbd>Ctrl</kbd> + <kbd>s</kbd> to search |
 
-You can edit `.tmux.conf` to customize your experience.
+You can customize your `tmux` experience by editing the `.tmux.conf` file.
 
-Execute `tmux kill-session -t emp3r0r` to kill C2 server if something goes wrong, this command will clean up all tmux panes/windows.
+### Managing Sessions
 
-In tmux, if you want to **select/copy** something just hold <kbd>Shift</kbd> key and use your mouse. Sometimes you may need to zoom in to copy the whole line, use <kbd>C-x</kbd> + <kbd>z</kbd> to do that.
+If something goes wrong, you can execute the following command to kill the C2 server and clean up all `tmux` panes/windows:
 
-If you want to scroll up and down, normally you can just use your mouse. When mouse doesn't work with your terminal, you need to press <kbd>Ctrl</kbd> + <kbd>x</kbd> and then <kbd>Enter</kbd>, now arrows keys should work.
+```bash
+tmux kill-session -t emp3r0r
+```
+
+### Selecting and Copying
+
+To **select/copy** text, hold down the <kbd>Shift</kbd> key and use your mouse. If you need to copy a whole line, you may need to zoom in first by pressing <kbd>C-x</kbd> + <kbd>z</kbd>.
+
+### Scrolling
+
+To scroll up and down, you can typically use your mouse. However, if the mouse does not work with your terminal, press <kbd>Ctrl</kbd> + <kbd>x</kbd>, then <kbd>Enter</kbd>. The arrow keys should now work for scrolling.
