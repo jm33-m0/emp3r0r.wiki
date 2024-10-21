@@ -1,5 +1,3 @@
-# emp3r0r Command and Control (C2) Framework
-
 ## Overview
 **emp3r0r** is a C2 framework that enables remote management of targets (agents) via a terminal UI. It supports a variety of transport mechanisms for secure communication.
 
