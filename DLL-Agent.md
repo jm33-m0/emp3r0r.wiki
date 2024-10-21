@@ -1,40 +1,39 @@
-# How to
+## How to
 
-## Build the stub DLL
+### Build the Stub DLL
 
-Modify `./cmd/agent/main.go` to make it include this:
+1. **Modify Source Code**: Update `./cmd/agent/main.go` to include the following lines:
+   
+   ```go
+   // everything else
+   import "C"
 
-```go
-// everything else
-import "C"
+   //export main
+   func main() {
+   // everything else
+   }
+   ```
+   This will export the `main` function, making it callable from outside the DLL.
 
-//export main
-func main() {
-// everything else
-}
-```
+2. **Set Up Environment**: Ensure that you have both **mingw** and **Go** environments installed on your Windows machine.
 
-This should export function `main` to make it callable.
+3. **Build the DLL**: Run the following command on your Windows host to compile the agent as a DLL:
 
-You will need at least mingw and Go environment installed on your Windows machine to build the DLL.
+   ```bash
+   go build -buildmode=c-shared -ldflags='-s -w -H=windowsgui' -o emp3r0r.dll .\cmd\agent\
+   ```
 
-Build the agent DLL on Windows host, with the following command:
+### Patch the DLL with Agent Configuration
 
-```
-go build -buildmode=c-shared -ldflags='-s -w -H=windowsgui' -o emp3r0r.dll .\cmd\agent\
-```
+1. **Copy the DLL**: Move the compiled `emp3r0r.dll` to the `~/.emp3r0r/stub-win-dll-amd64` directory on your server.
 
-## Patch it with your agent configuration
+2. **Generate Agent**: Open `emp3r0r` on your server, run the `gen_agent` command, and select option 3 to configure the agent for Windows.
 
-Copy `emp3r0r.dll` to `~/.emp3r0r/stub-win-dll-amd64`, then open `emp3r0r`.
+3. **Deploy the DLL**: Once the DLL is generated, copy it to your Windows target machine for use.
 
-Run `gen_agent` and select option 3.
+### Test the DLL
 
-Copy the generated DLL and use it on your Windows target.
-
-# Test the DLL
-
-Here's a small tool that invokes a certain function from a certain DLL:
+You can test the DLL using a small tool that invokes functions from a DLL. Here’s an example:
 
 ```go
 package main
@@ -68,15 +67,28 @@ func main() {
 	}
 
 	// Call the function
-	_, _, _ := syscall.SyscallN(proc, 0, 0, 0, 0)
+	_, _, _ = syscall.SyscallN(proc, 0, 0, 0, 0)
 }
 ```
 
-Build and run it:
+To build and run this tool:
+
+1. **Enable Logging**: In PowerShell, enable logging so you can confirm that the agent is running:
+   
+   ```powershell
+   $env:VERBOSE='true'
+   ```
+
+2. **Run the Tool**: Use the following command to call the `main` function from your `emp3r0r.dll`:
+
+   ```powershell
+   .\rundll.exe -func main -dll emp3r0r.dll
+   ```
+
+Alternatively, you can also invoke the DLL using `rundll32.exe`:
 
 ```powershell
-$env:VERBOSE='true' # enable logging so you know the agent is running
-.\rundll.exe -func main -dll emp3r0r.dll
+rundll32.exe emp3r0r.dll main
 ```
 
-You can also invoke the DLL using `rundll32.exe emp3r0r.dll main`, but you probably won't see any output even if `VERBOSE` is set to `true`.
+However, this might not provide visible output even if `VERBOSE` is set to `true`.
