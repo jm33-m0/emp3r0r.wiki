@@ -1,21 +1,38 @@
-# Socks5 Proxy Server
+## Socks5 Proxy Server
 
-## How it works
+### How it works
 
-Launch a SOCKS5 proxy server with random username/password on agent side, then map its port back to CC. Assuming your CC can be reached via IP address `1.2.3.4`, the resulting proxy config URL will be `socks5://username:password@1.2.3.4:port`. You can use this proxy to access network resources on agent side.
+You can launch a SOCKS5 proxy server on the agent side with randomly generated username and password, then map its port back to the Control Center (CC). Suppose your CC can be reached via the IP address `1.2.3.4`, the resulting proxy configuration URL would be:
 
-## How to use it
+`socks5://username:password@1.2.3.4:port`
 
-Type `use run_proxy`, set the `port` as you like (for example `8080`), then `run`, you will see username/password sent back to you by agent, now you can use the proxy as `socks5://username:password@1.2.3.4:8080`.
+You can then use this proxy to access network resources on the agent side.
 
-Note that if `DoH` is enabled, agent side SOCKS5 server will use it to resolve names.
+### How to use it
 
-# TCP/UDP port forwarding/mapping
+1. Type `use run_proxy`.
+2. Set the `port` you want (e.g., `8080`).
+3. Type `run`. The agent will send back the generated username and password.
+4. Now, you can use the proxy with the URL format: `socks5://username:password@1.2.3.4:8080`.
 
-## Map agent side port to C2 side
+If DNS over HTTPS (DoH) is enabled, the SOCKS5 server on the agent side will use it to resolve domain names.
 
-Type `use port_fwd`, set protocol to `tcp` or `udp` (NOTE `udp` is currently not supported for `reverse` port mapping), and set your destination address (`ip:port`), then specify a port that emp3r0r listens to (on localhost).
+---
 
-## Map C2 side port to agent side
+## TCP/UDP Port Forwarding/Mapping
 
-`set switch reverse` to change the direction, then configure other options.
+### Map Agent-Side Port to C2 Side
+
+To map a port from the agent side to the C2 side:
+
+1. Type `use port_fwd`.
+2. Set the protocol to `tcp` or `udp` (Note: `udp` is currently not supported for reverse port mapping).
+3. Set the destination address in the format `ip:port`.
+4. Specify a port that emp3r0r listens to on the localhost.
+
+### Map C2-Side Port to Agent Side
+
+To reverse the direction of port mapping (from C2 to agent):
+
+1. Type `set switch reverse` to change the direction.
+2. Configure other necessary options as required.
