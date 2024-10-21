@@ -14,9 +14,9 @@ Supported platforms: All CPU architectures that Go supports on Linux, and `386` 
 
 ## Configure C2 server and start C2 UI
 
-You can `git clone` and use `./emp3r0r --release` to build your own release (Go environment must be installed), or: 
+You can `git clone https://github.com/jm33-m0/emp3r0r.git` and use `./emp3r0r --release` to build your own release (Go environment must be installed), or: 
 
-Download the latest release from [https://github.com/jm33-m0/emp3r0r/releases](https://github.com/jm33-m0/emp3r0r/releases), `emp3r0r-vX.X.X.tar.xz` is the one to download.
+Download the latest release from [https://github.com/jm33-m0/emp3r0r/releases](https://github.com/jm33-m0/emp3r0r/releases), `emp3r0r-vX.X.X.tar.zst` is the one to download.
 
 Extract all files, run `./emp3r0r --install` to install emp3r0r to your system. By default it installs to `/usr/local/lib/emp3r0r`, while the launcher `./emp3r0r` itself is copied to `/usr/local/bin`, meaning the `PREFIX` variable is set to `/usr/local`.
 
@@ -39,7 +39,7 @@ This is the default C2 transport.
 
 ## Shadowsocks (Obfuscated TCP)
 
-[Shadowsocks](https://github.com/shadowsocks/go-shadowsocks2) is well-known by users living under heavily-censored Internet (China, Iran, etc). It basically erases everything that can be used as identifier of its traffic, in other words, it tries to defeat [DPI](https://en.wikipedia.org/wiki/Deep_packet_inspection). When you enable Shadowsocks in your emp3r0r agent, the C2 traffic will appear as encrypted TCP traffic, completely random and hard to find by traffic monitoring systems.
+[Shadowsocks](https://github.com/shadowsocks/go-shadowsocks2) is well-known by users living under heavily-censored Internet (China, Iran, etc). It basically erases everything that can be used as identifier of its traffic, in other words, it tries to defeat [DPI](https://en.wikipedia.org/wiki/Deep_packet_inspection). When you enable Shadowsocks in your emp3r0r agent, the C2 traffic will appear as encrypted (`AEAD_CHACHA20_POLY1305`) TCP traffic, completely random and hard to find by traffic monitoring systems.
 
 ### KCP
 
