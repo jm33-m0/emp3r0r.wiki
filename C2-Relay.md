@@ -1,20 +1,34 @@
-# Intro
+## Introduction
 
-This feature works like "teamserver" that can be found in other C2 frameworks, but very limited.
+This feature functions similarly to the "teamserver" found in other C2 frameworks, though with some limitations.
 
-- One client can make no more than one SSH port forwarding session
-- Due to the nature of SSH protocol, currently it only works when C2 service is on TCP ports
+- A single client can create only one SSH port forwarding session.
+- Due to the nature of the SSH protocol, this feature only works when the C2 service is running on TCP ports.
 
-# How to
+---
 
-## Server
+## How to Use
 
-Prepare a public facing server, install emp3r0r on it, and simply start it (type `emp3r0r`) to initialize certs and configuration.
+### Server Setup
 
-Once it's configured, run `emp3r0r -relay_server 12345` to start SSH relay on port `12345` (or other ports).
+1. **Prepare a Public Server**: Set up a server with public-facing access.
+2. **Install emp3r0r**: Install emp3r0r on the server and initialize the configuration by running:
+   ```bash
+   emp3r0r
+   ```
+   This will generate certificates and complete the necessary setup.
+3. **Start SSH Relay**: Once configuration is complete, start the SSH relay service on a desired port (e.g., 12345) using:
+   ```bash
+   emp3r0r -relay_server 12345
+   ```
 
-## Client
+### Client Setup
 
-Install emp3r0r, copy `~/.emp3r0r` from server to local machine, then `emp3r0r -connect_relay server_addr:12345 -relayed_port 54321`, `54321` is the port of C2 service or any TCP ports that can forward traffic to emp3r0r C2 service (such as Shadowsocks port).
-
-And wait for the agent to come online.
+1. **Install emp3r0r**: Install emp3r0r on the client machine.
+2. **Copy Configuration Files**: Copy the `~/.emp3r0r` directory from the server to the local machine.
+3. **Connect to Relay Server**: Use the following command to connect to the relay server and forward traffic to the C2 service:
+   ```bash
+   emp3r0r -connect_relay server_addr:12345 -relayed_port 54321
+   ```
+   Here, `54321` refers to the C2 service port or any other TCP port that forwards traffic to the emp3r0r C2 service (e.g., the Shadowsocks port).
+4. **Wait for the Agent**: Once connected, wait for the agent to come online.
