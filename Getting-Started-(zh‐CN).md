@@ -1,7 +1,7 @@
 ## 概述
 **emp3r0r** 是一个C2框架，允许通过终端UI远程管理目标（agent）。它支持多种传输机制进行安全通信。
 
-### 主要功能：
+**主要功能**：
 - **安全传输**：通过TLS的HTTP2、Shadowsocks (TCP/UDP)、TOR、CDN通过Websocket等。
 - **跨平台支持**：支持所有CPU架构的Linux，Windows (386/amd64)。
 - **灵活配置**：支持自定义安装路径、生成agent和通信方式。
@@ -13,8 +13,7 @@
 1. 下载并安装
 - **选项1**：从源码克隆并构建：
   ```bash
-  git clone https://github.com/jm33-m0/emp3r0r.git
-  ./emp3r0r --release
+  git clone https://github.com/jm33-m0/emp3r0r.git && cd emp3r0r && ./emp3r0r --release
   ```
 - **选项2**：从[emp3r0r releases](https://github.com/jm33-m0/emp3r0r/releases)下载最新版本。
   - 解压文件并安装：
