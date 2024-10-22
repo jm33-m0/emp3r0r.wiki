@@ -1,6 +1,4 @@
-# How to
-
-## Build the Stub DLL
+# Build the Stub DLL
 
 1. **Modify Source Code**: Update `./cmd/agent/main.go` to include the following lines:
 
@@ -23,7 +21,7 @@
    go build -buildmode=c-shared -ldflags='-s -w -H=windowsgui' -o emp3r0r.dll .\cmd\agent\
    ```
 
-## Patch the DLL with Agent Configuration
+# Patch the DLL with Agent Configuration
 
 1. **Copy the DLL**: Move the compiled `emp3r0r.dll` to the `~/.emp3r0r/stub-win-dll-amd64` directory on your server.
 
@@ -31,7 +29,7 @@
 
 3. **Deploy the DLL**: Once the DLL is generated, copy it to your Windows target machine for use.
 
-## Test the DLL
+# Test the DLL
 
 You can test the DLL using a small tool that invokes functions from a DLL. Here’s an example:
 
