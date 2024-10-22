@@ -13,7 +13,7 @@
 1. 下载并安装
 - **选项1**：从源码克隆并构建：
   ```bash
-  git clone https://github.com/jm33-m0/emp3r0r.git && cd emp3r0r && ./emp3r0r --release
+  git clone https://github.com/jm33-m0/emp3r0r.git && cd ./emp3r0r/core && ./emp3r0r --release
   ```
 - **选项2**：从[emp3r0r releases](https://github.com/jm33-m0/emp3r0r/releases)下载最新版本。
   - 解压文件并安装：
