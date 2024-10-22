@@ -1,4 +1,4 @@
-## Python3.9 environment
+# Python3.9 environment
 
 Python3.9 environment is provided by `vaccine`.
 
@@ -50,9 +50,9 @@ urllib3                1.26.8
 webencodings           0.5.1
 ```
 
-## Write modules
+# Write modules
 
-### Dependencies
+## Dependencies
 
 Take a look at [`dockerscan`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/dockerscan).
 
@@ -111,7 +111,7 @@ if __name__ == '__main__':
     exec(url, cmd)
 ```
 
-### The executable file
+## The executable file
 
 Your module needs to have an executable (python script) file. For example, like shown above, `CVE-2022-22947.py`
 

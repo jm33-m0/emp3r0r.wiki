@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 This feature functions similarly to the "teamserver" found in other C2 frameworks, though with some limitations.
 
@@ -7,9 +7,9 @@ This feature functions similarly to the "teamserver" found in other C2 framework
 
 ---
 
-## How to Use
+# How to Use
 
-### Server Setup
+## Server Setup
 
 1. **Prepare a Public Server**: Set up a server with public-facing access.
 2. **Install emp3r0r**: Install emp3r0r on the server and initialize the configuration by running:
@@ -22,7 +22,7 @@ This feature functions similarly to the "teamserver" found in other C2 framework
    emp3r0r -relay_server 12345
    ```
 
-### Client Setup
+## Client Setup
 
 1. **Install emp3r0r**: Install emp3r0r on the client machine.
 2. **Copy Configuration Files**: Copy the `~/.emp3r0r` directory from the server to the local machine.

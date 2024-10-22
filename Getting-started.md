@@ -1,4 +1,4 @@
-## Overview
+# Overview
 **emp3r0r** is a C2 framework that enables remote management of targets (agents) via a terminal UI. It supports a variety of transport mechanisms for secure communication.
 
 **Key Features**:
@@ -8,7 +8,7 @@
 
 ---
 
-## Installation
+# Installation
 
 1. Download and Install
 - **Option 1**: Clone and build from source:
@@ -33,7 +33,7 @@ Ensure `tmux` is installed to view the terminal UI. On the first run, a server c
 
 ---
 
-## Configuring and Running emp3r0r C2
+# Configuring and Running emp3r0r C2
 
 1. Start C2 Server
 - After installation, run the following command to launch the C2 UI:
@@ -65,7 +65,7 @@ upgrade_agent
 
 ---
 
-## Communication Methods
+# Communication Methods
 
 1. HTTP2 via TLS (Default - Defeats JA3 Fingerprinting)
 - Secure communication using HTTP2 over TLS is enabled by default.
@@ -103,7 +103,7 @@ upgrade_agent
   ```
   This ensures the agent connects through TOR. Ensure TOR proxy (`socks5://127.0.0.1:9050`) is running on the target system before launching the agent.
 
-- **Running Agent with TOR**: 
+- **Running Agent with TOR**:
   - By default, the agent uses the local TOR proxy at `127.0.0.1:9050`. Run the TOR proxy and then start the agent:
     ```bash
     ./agent
@@ -147,7 +147,7 @@ upgrade_agent
 
 ---
 
-## Agent Options and Features
+# Agent Options and Features
 
 1. C2 Indicator
 - Configure a "legit" URL (e.g., `https://github.com`) to hide C2 traffic. The agent checks this URL to decide whether to connect to the C2 server.
@@ -160,7 +160,7 @@ upgrade_agent
 
 ---
 
-## Command-Line Options and Environment Variables
+# Command-Line Options and Environment Variables
 
 - `VERBOSE=true`: Enable logging for agents.
 - `PERSISTENT=true`: Prevent agent from self-deleting.
@@ -170,7 +170,7 @@ upgrade_agent
 
 ---
 
-## Advanced Features
+# Advanced Features
 
 1. Bring Agents to C2
 - This feature allows one connected agent to proxy another agent (which cannot directly connect to C2) by acting as an intermediary.
@@ -182,7 +182,7 @@ upgrade_agent
 
 ---
 
-## Running Agents
+# Running Agents
 
 1. Direct Connection (Defeats JA3 Fingerprinting)
 - Run the agent binary directly on the target system:

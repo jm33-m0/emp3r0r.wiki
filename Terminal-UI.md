@@ -1,4 +1,4 @@
-## tmux Key Bindings
+# tmux Key Bindings
 
 `emp3r0r` utilizes [tmux](https://github.com/tmux/tmux/wiki) to provide a terminal user interface. Familiarizing yourself with the following key bindings is important for efficient navigation:
 
@@ -17,7 +17,7 @@
 
 You can customize your `tmux` experience by editing the `.tmux.conf` file.
 
-### Managing Sessions
+# Managing Sessions
 
 If something goes wrong, you can execute the following command to kill the C2 server and clean up all `tmux` panes/windows:
 
@@ -25,10 +25,10 @@ If something goes wrong, you can execute the following command to kill the C2 se
 tmux kill-session -t emp3r0r
 ```
 
-### Selecting and Copying
+# Selecting and Copying
 
 To **select/copy** text, hold down the <kbd>Shift</kbd> key and use your mouse. If you need to copy a whole line, you may need to zoom in first by pressing <kbd>C-x</kbd> + <kbd>z</kbd>.
 
-### Scrolling
+# Scrolling
 
 To scroll up and down, you can typically use your mouse. However, if the mouse does not work with your terminal, press <kbd>Ctrl</kbd> + <kbd>x</kbd>, then <kbd>Enter</kbd>. The arrow keys should now work for scrolling.

@@ -1,6 +1,4 @@
-# How modules work
-
-## Vaccine
+# Vaccine
 
 Perhaps you have already noticed a module called [`vaccine`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/vaccine) in emp3r0r, `vaccine` serves a special purpose, which is [providing statically-linked binaries for emp3r0r agents](https://github.com/jm33-m0/emp3r0r/blob/ba43fd244c7baa2a68b60ecbfa0b60a46e464c63/core/lib/data/def.go#L63).
 
@@ -10,9 +8,9 @@ Also, I have implemented a compressed static `bash` binary in emp3r0r agents, it
 
 It's suggested that you add common system utilities to `vaccine`, such as `cat`, `ls`, in case you need them on the target host that you are working on.
 
-## Custom modules
+# Custom modules
 
-### Intro
+## Intro
 
 This is intended for extending the functionality of emp3r0r, and these modules will **run on target hosts** instead of C2 side, since I am not writing another Metasploit Framework.
 
@@ -22,7 +20,7 @@ Use cases including:
 - Local privilege escalation exploits
 - Other local jobs such as credential collecting and data exfiltration
 
-### First
+## First
 
 The first thing to do is, of course, to get your executable(s) to **run on target hosts without error**. If you have ever peeked into Metasploit Framework's code, you would notice that their "local exploits" are either compiled on target host or locally, both are tricky if you decide to write your own modules.
 
@@ -36,33 +34,33 @@ So it's already very hard to run pre-compiled programs on target hosts, unless y
 
 What about compiling on target hosts? Seriously, don't do that shit, you are an attacker, not a fucking system admin! Even if there's `gcc` on target hosts, you will probably need some libraries other than standard ones!
 
-### Prepare your modules
+## Prepare your modules
 
 Here are some suggestions, depending on what language you choose to write your modules.
 
-#### Python
+### Python
 
 You have two options, one is to use `pyinstaller`, the other is to use the built-in `python3.9` environment
 
 For details, see [Write modules in python3.9](https://github.com/jm33-m0/emp3r0r/wiki/Write-modules-in-python3.9)
 
-#### Bash
+### Bash
 
 It works unless your modules require additional utilities, such as `jq`, `nmap`, `nc`, anyway, make sure they exist, if not, consider adding them to `vaccine` module
 
-#### Go
+### Go
 
 Turn off `CGO` unless you know what you are doing
 
-#### Rust, C, CPP
+### Rust, C, CPP
 
 Compile with musl libc, make it fully static
 
-### Compress
+## Compress
 
 You can always use `upx` to compress your binaries, but remember to `strip` it first!
 
-### Meta data
+## Meta data
 
 ```json
 {
@@ -104,7 +102,7 @@ type ModConfig struct {
 
 To load a module, you need to create a directory under `~/.emp3r0r/modules`, and put `config.json` there. When emp3r0r C2 starts, it automatically searches `config.json` and loads the modules
 
-### Use your module
+## Use your module
 
 In emp3r0r console, type `search <query>` to find the module you need, then `use <module_name>` to get started
 
