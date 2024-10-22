@@ -1,6 +1,4 @@
-## 使用说明
-
-### 构建 DLL 模板
+# 构建 DLL 模板
 
 1. **修改源代码**：更新 `./cmd/agent/main.go`，添加以下代码：
 
@@ -24,7 +22,7 @@
    go build -buildmode=c-shared -ldflags='-s -w -H=windowsgui' -o emp3r0r.dll .\cmd\agent\
    ```
 
-### 用代理配置补丁 DLL
+# 用代理配置补丁 DLL
 
 1. **复制 DLL**：将生成的 `emp3r0r.dll` 复制到服务器的 `~/.emp3r0r/stub-win-dll-amd64` 目录下。
 
@@ -32,7 +30,7 @@
 
 3. **部署 DLL**：生成的 DLL 完成后，将其复制到 Windows 目标机器上使用。
 
-### 测试 DLL
+# 测试 DLL
 
 您可以使用一个小工具来测试 DLL，调用其中的函数。以下是一个示例：
 
