@@ -1,66 +1,58 @@
 # Vaccine
 
-Perhaps you have already noticed a module called [`vaccine`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/vaccine) in emp3r0r, `vaccine` serves a special purpose, which is [providing statically-linked binaries for emp3r0r agents](https://github.com/jm33-m0/emp3r0r/blob/ba43fd244c7baa2a68b60ecbfa0b60a46e464c63/core/lib/data/def.go#L63).
+The `vaccine` module in emp3r0r is designed to provide **statically-linked binaries for emp3r0r agents**. When the emp3r0r C2 server starts, it automatically packages whatever is in the `vaccine` directory and makes it available for agents to download. This means you can use these tools on a target host through the `interactive_shell` without worrying about compatibility issues.
 
-You don't need to do anything specific, when emp3r0r C2 starts, it automatically packs whatever in [`vaccine`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/vaccine) and hosts it for agents to download. Once installed on a target host, you can run the binaries (or scripts, as long as they run) in `interactive_shell`, as if they were installed via normal means.
+### Key Features:
+- **Static Bash Shell**: emp3r0r agents come with a compressed static `bash` binary. This shell is embedded in the agent and extracted at runtime. It’s fully capable, like the system's native Bash.
+- **Adding Utilities**: It’s a good idea to include common system utilities like `cat`, `ls`, or any tool you might need, to ensure functionality on the target host.
 
-Also, I have implemented a compressed static `bash` binary in emp3r0r agents, it's embedded in `agent` binary and is extracted in runtime. This Bash shell is pre-configured, and is fully capable of doing anything that your system Bash can do. You can use the Bash shell after selecting a target.
+# Custom Modules
 
-It's suggested that you add common system utilities to `vaccine`, such as `cat`, `ls`, in case you need them on the target host that you are working on.
+## Overview
 
-# Custom modules
+Custom modules let you extend emp3r0r's functionality. Unlike the Metasploit Framework, these modules run **on target hosts**, not on the C2 server. 
 
-## Intro
+### Use Cases:
+- Launching attacks from a compromised machine (e.g., lateral movement).
+- Running third-party tools.
+- Local privilege escalation exploits.
+- Credential collection and data exfiltration.
 
-This is intended for extending the functionality of emp3r0r, and these modules will **run on target hosts** instead of C2 side, since I am not writing another Metasploit Framework.
+## Creating Your First Module
 
-Use cases including:
-- Run additional exploits against other machines in target network, they will be removed after being run. And of course you can launch your attack from C2 side, with the help from port mapping
-- Run third-party tools such as [`bettercap`](https://github.com/jm33-m0/emp3r0r/tree/master/core/modules/bettercap)
-- Local privilege escalation exploits
-- Other local jobs such as credential collecting and data exfiltration
+### Challenges:
+1. **Dependencies**: Many scripts and binaries rely on dependencies. Python, for example, requires a compatible interpreter and libraries.
+2. **Compatibility**: Pre-compiled binaries may not run on all targets due to differences in libraries (e.g., Glibc compatibility issues).
+3. **On-Target Compilation**: Avoid compiling on target machines—it’s unreliable and can be noisy.
 
-## First
+## Preparing Your Module
 
-The first thing to do is, of course, to get your executable(s) to **run on target hosts without error**. If you have ever peeked into Metasploit Framework's code, you would notice that their "local exploits" are either compiled on target host or locally, both are tricky if you decide to write your own modules.
+### General Tips
+- Choose a language and make sure your executables run without errors on target hosts.
+- Minimize dependencies, focusing on portability and basic APIs.
+- Consider static compilation when possible to reduce compatibility issues.
 
-The reasons?
+### Language-Specific Advice
 
-Dependencies! No matter if you use pure binaries or scripts, they all have their dependencies. For the very start, bash scripts needs at least `bash` itself (which is covered by emp3r0r), and python scripts needs `python` interpreter along with a bunch of runtime libraries and even third party Pypi packages (can you imagine that?!)
+#### Python
+- Use `pyinstaller` to create standalone binaries.
+- Alternatively, use the built-in `python3.9` environment. More details [here](https://github.com/jm33-m0/emp3r0r/wiki/Write-modules-in-python3.9).
 
-Oh of course you would say, let's use `pyinstaller`, but unfortunately `python` itself is linked against Glibc, which, with all due respect, is absolutely a nightmare for portable programs, at the very least, it picks kernels! Therefore, even if you packed everything including the Glibc with `pyinstaller` and `staticx`, it's not guaranteed to work!
+#### Bash
+- Ensure any additional utilities your script requires are present (e.g., `jq`, `nmap`). If not, add them to the `vaccine` module.
 
-So it's already very hard to run pre-compiled programs on target hosts, unless your modules uses only the most basic APIs and you know what you are doing.
+#### Go
+- Disable `CGO` unless you are sure about the target environment.
 
-What about compiling on target hosts? Seriously, don't do that shit, you are an attacker, not a fucking system admin! Even if there's `gcc` on target hosts, you will probably need some libraries other than standard ones!
+#### Rust, C, C++
+- Use **musl libc** for static compilation.
 
-## Prepare your modules
+### Compression
+- **UPX**: Compress binaries with UPX, but remember to `strip` them first for smaller sizes.
 
-Here are some suggestions, depending on what language you choose to write your modules.
+## Module Metadata
 
-### Python
-
-You have two options, one is to use `pyinstaller`, the other is to use the built-in `python3.9` environment
-
-For details, see [Write modules in python3.9](https://github.com/jm33-m0/emp3r0r/wiki/Write-modules-in-python3.9)
-
-### Bash
-
-It works unless your modules require additional utilities, such as `jq`, `nmap`, `nc`, anyway, make sure they exist, if not, consider adding them to `vaccine` module
-
-### Go
-
-Turn off `CGO` unless you know what you are doing
-
-### Rust, C, CPP
-
-Compile with musl libc, make it fully static
-
-## Compress
-
-You can always use `upx` to compress your binaries, but remember to `strip` it first!
-
-## Meta data
+Every module requires a `config.json` file with the following structure:
 
 ```json
 {
@@ -77,33 +69,38 @@ You can always use `upx` to compress your binaries, but remember to `strip` it f
 }
 ```
 
-This is an example, you can view it [here](https://github.com/jm33-m0/emp3r0r/blob/master/core/modules/bettercap/config.json)
+### Fields Description:
+- **name**: The name displayed for the module.
+- **exec**: The executable file name.
+- **platform**: Target OS (e.g., Linux, Windows).
+- **interactive**: Indicates if the module has a terminal interface (e.g., `bash`, `htop`).
+- **author**: Creator’s name.
+- **date**: Creation date.
+- **comment**: A brief description.
+- **options**: A dictionary of parameters with descriptions.
 
-Internally, it's parsed as this
+### Example in Go:
 
 ```go
 type ModConfig struct {
-    Name          string `json:"name"`        // Display as this name
-    Exec          string `json:"exec"`        // Run this executable file
-    Platform      string `json:"platform"`    // targeting which OS? Linux/Windows
-    IsInteractive bool   `json:"interactive"` // whether run as a shell or not, eg. python, bettercap
-    Author        string `json:"author"`      // by whom
-    Date          string `json:"date"`        // when did you write it
-    Comment       string `json:"comment"`     // describe your module in one line
-
-    // option: [value, help]
-    // eg.
-    // "option you see in emp3r0r console": ["a parameter of your module", "describe how to use this parameter"]
-    Options map[string][]string `json:"options"`
+    Name          string `json:"name"`        // Module name
+    Exec          string `json:"exec"`        // Executable to run
+    Platform      string `json:"platform"`    // Target OS
+    IsInteractive bool   `json:"interactive"` // True if the module is a shell-like interface
+    Author        string `json:"author"`      // Author name
+    Date          string `json:"date"`        // Creation date
+    Comment       string `json:"comment"`     // Brief description
+    Options       map[string][]string `json:"options"` // Parameters: [value, description]
 }
 ```
 
-`interactive` means your module is supposed to provide a terminal UI, such as `bash`, `htop`, `bettercap`
+## Loading and Using Modules
 
-To load a module, you need to create a directory under `~/.emp3r0r/modules`, and put `config.json` there. When emp3r0r C2 starts, it automatically searches `config.json` and loads the modules
+1. **Load**: Create a directory under `~/.emp3r0r/modules` and place the `config.json` there.
+2. **Use**: 
+   - Use the `search <query>` command in the emp3r0r console to locate your module.
+   - `use <module_name>` to select it.
+   - If your module has configurable options, set them with `set option value`. These values will be passed as environment variables to your executable.
 
-## Use your module
-
-In emp3r0r console, type `search <query>` to find the module you need, then `use <module_name>` to get started
-
-If your module has configurable options (like Metasploit modules), you can use `set option value` to set them, **all these options will be passed to your executable as environment variables**, be sure to receive them!
+### Note:
+Make sure your module’s options are handled correctly by reading the environment variables.
