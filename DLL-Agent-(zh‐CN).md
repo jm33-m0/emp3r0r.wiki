@@ -72,7 +72,7 @@ func main() {
 
 构建并运行该工具：
 
-1. **启用日志**：在 PowerShell 中启用日志记录，以便确认代理是否正在运行：
+1. **启用日志**：在 PowerShell 中启用日志记录，以便确认agent是否正在运行：
 
    ```powershell
    $env:VERBOSE='true'
