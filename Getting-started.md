@@ -76,11 +76,11 @@ upgrade_agent
 - **KCP**: Can be optionally enabled for UDP traffic optimization.
   - To enable Shadowsocks with KCP:
     ```bash
-    set shadowsocks with_kcp
+    set shadowsocks on
     ```
   - To enable Shadowsocks without KCP:
     ```bash
-    set shadowsocks on
+    set shadowsocks bare
     ```
 
 3. TOR (Onion Routing)
