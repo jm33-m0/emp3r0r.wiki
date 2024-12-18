@@ -28,7 +28,7 @@ emp3r0r 会自动生成 Windows agent 二进制文件的 shellcode，使用的�
 
 ## Metasploit 自定义 Stager
 
-阅读 [[这篇文章](https://medium.com/@nickswink7/red-teaming-tactics-unlocking-the-power-of-custom-staged-payloads-w-metasploit-d3db71567572)](https://medium.com/@nickswink7/red-teaming-tactics-unlocking-the-power-of-custom-staged-payloads-w-metasploit-d3db71567572)，了解如何使用 Metasploit 来提供 emp3r0r 的 agent shellcode。
+阅读 [这篇文章](https://medium.com/@nickswink7/red-teaming-tactics-unlocking-the-power-of-custom-staged-payloads-w-metasploit-d3db71567572)，了解如何使用 Metasploit 来提供 emp3r0r 的 agent shellcode。
 
 ## 自定义 Stager
 
