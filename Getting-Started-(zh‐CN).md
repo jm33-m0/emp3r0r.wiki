@@ -76,11 +76,11 @@ upgrade_agent
 - **KCP**：可以选择启用KCP以优化UDP流量。
   - 启用带KCP的Shadowsocks：
     ```bash
-    set shadowsocks with_kcp
+    set shadowsocks on
     ```
   - 启用不带KCP的Shadowsocks：
     ```bash
-    set shadowsocks on
+    set shadowsocks bare
     ```
 
 3. TOR（洋葱路由）
