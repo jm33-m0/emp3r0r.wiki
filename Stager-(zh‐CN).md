@@ -24,7 +24,7 @@ echo 'ZCgpIHsKd2dldCAtcSAiJDEiIC1PLXx8Y3VybCAtZmtzTCAiJDEifHxweXRob24gLWMgImltcG
 
 # emp3r0r 的 Shellcode
 
-emp3r0r 会自动生成 Windows agent 二进制文件的 shellcode，使用的是 [[donut](https://github.com/TheWover/donut)](https://github.com/TheWover/donut)。
+emp3r0r 会自动生成 Windows agent 二进制文件的 shellcode，使用的是 [donut](https://github.com/TheWover/donut)。
 
 ## Metasploit 自定义 Stager
 
