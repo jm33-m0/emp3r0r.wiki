@@ -3,8 +3,9 @@
 The `vaccine` module in emp3r0r is designed to provide **statically-linked binaries for emp3r0r agents**. When the emp3r0r C2 server starts, it automatically packages whatever is in the `vaccine` directory and makes it available for agents to download. This means you can use these tools on a target host through the `interactive_shell` without worrying about compatibility issues.
 
 ### Key Features:
-- **Static Bash Shell**: emp3r0r agents come with a compressed static `bash` binary. This shell is embedded in the agent and extracted at runtime. It’s fully capable, like the system's native Bash.
+- **Static Bash Shell**: emp3r0r agents come with a compressed static `bash` binary. This shell is downloaded at the first run and used with a customized `.bashrc`. It’s fully capable, like the system's native Bash.
 - **Adding Utilities**: It’s a good idea to include common system utilities like `cat`, `ls`, or any tool you might need, to ensure functionality on the target host.
+- Remove unused utilities to make the archive even smaller (currently 15MB by default)
 
 # Custom Modules
 
