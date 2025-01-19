@@ -34,11 +34,11 @@ go build -buildmode=c-shared -ldflags='-s -w -H=windowsgui' -o emp3r0r.dll .\cmd
 
 ### Copy the DLL
 
-Move the compiled `emp3r0r.dll` to the `~/.emp3r0r/stub-win-dll-amd64` directory on your server.
+Move the compiled `emp3r0r.dll` to the `~/.emp3r0r/stub-win-dll-amd64` on your C2 server.
 
 ### Generate Agent
 
-Open `emp3r0r` on your server, run the `gen_agent` command, and select option 3 to configure the agent for Windows.
+Open `emp3r0r` on your C2 server, run `use gen_agent` command, and `set os dll` to configure the agent for Windows.
 
 ### Deploy the DLL
 

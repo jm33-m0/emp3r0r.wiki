@@ -34,11 +34,11 @@ go build -buildmode=c-shared -ldflags='-s -w -H=windowsgui' -o emp3r0r.dll .\cmd
 
 ### 复制 DLL
 
-将生成的 `emp3r0r.dll` 复制到服务器的 `~/.emp3r0r/stub-win-dll-amd64` 目录下。
+将生成的 `emp3r0r.dll` 复制到服务器的 `~/.emp3r0r/stub-win-dll-amd64`。
 
 ### 生成代理
 
-在服务器上打开 `emp3r0r`，运行 `gen_agent` 命令，并选择选项3来配置 Windows 代理。
+在服务器上打开 `emp3r0r`，运行 `use gen_agent` 命令，并 `set os dll` 来配置 Windows 代理。
 
 ### 部署 DLL
 
