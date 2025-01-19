@@ -8,13 +8,13 @@ Prepare your environment by configuring the agent build options as you would for
 
 ## Generate Shellcode
 
-- Use the `gen_agent` command.
+- Run `use gen_agent` command.
 - Adjust any required configurable options.
 - Execute the `run` command.
 
 ## Output
 
-After running the above, you'll find a file with a `.bin` suffix in your output directory.
+After running the above, you'll find a file with a `.bin` suffix in your output directory `~/.emp3r0r`.
 
 - This file contains the **compressed raw shellcode** for the `emp3r0r` agent.
 
