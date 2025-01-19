@@ -19,9 +19,9 @@ If DNS over HTTPS (DoH) is enabled, the SOCKS5 server on the agent side will use
 
 ---
 
-# TCP/UDP Port Forwarding/Mapping
+## TCP/UDP Port Forwarding/Mapping
 
-## Map Agent-Side Port to C2 Side
+### Map Agent-Side Port to C2 Side
 
 To map a port from the agent side to the C2 side:
 
@@ -30,7 +30,7 @@ To map a port from the agent side to the C2 side:
 3. Set the destination address in the format `ip:port`.
 4. Specify a port that emp3r0r listens to on the localhost.
 
-## Map C2-Side Port to Agent Side
+### Map C2-Side Port to Agent Side
 
 To reverse the direction of port mapping (from C2 to agent):
 

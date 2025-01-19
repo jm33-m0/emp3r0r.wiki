@@ -1,35 +1,50 @@
-# Build the Stub DLL
+# DLL Agent
 
-1. **Modify Source Code**: Update `./cmd/agent/main.go` to include the following lines:
+## Build the Stub DLL
 
-   ```go
-   // everything else
-   import "C"
+### Modify Source Code
 
-   //export main
-   func main() {
-   // everything else
-   }
-   ```
-   This will export the `main` function, making it callable from outside the DLL.
+Update `./cmd/agent/main.go` to include the following lines:
 
-2. **Set Up Environment**: Ensure that you have both **mingw** and **Go** environments installed on your Windows machine.
+```go
+// everything else
+import "C"
 
-3. **Build the DLL**: Run the following command on your Windows host to compile the agent as a DLL:
+//export main
+func main() {
+// everything else
+}
+```
 
-   ```bash
-   go build -buildmode=c-shared -ldflags='-s -w -H=windowsgui' -o emp3r0r.dll .\cmd\agent\
-   ```
+This will export the `main` function, making it callable from outside the DLL.
 
-# Patch the DLL with Agent Configuration
+### Set Up Environment
 
-1. **Copy the DLL**: Move the compiled `emp3r0r.dll` to the `~/.emp3r0r/stub-win-dll-amd64` directory on your server.
+Ensure that you have both **mingw** and **Go** environments installed on your Windows machine.
 
-2. **Generate Agent**: Open `emp3r0r` on your server, run the `gen_agent` command, and select option 3 to configure the agent for Windows.
+### Build the DLL
 
-3. **Deploy the DLL**: Once the DLL is generated, copy it to your Windows target machine for use.
+Run the following command on your Windows host to compile the agent as a DLL:
 
-# Test the DLL
+```bash
+go build -buildmode=c-shared -ldflags='-s -w -H=windowsgui' -o emp3r0r.dll .\cmd\agent\
+```
+
+## Patch the DLL with Agent Configuration
+
+### Copy the DLL
+
+Move the compiled `emp3r0r.dll` to the `~/.emp3r0r/stub-win-dll-amd64` directory on your server.
+
+### Generate Agent
+
+Open `emp3r0r` on your server, run the `gen_agent` command, and select option 3 to configure the agent for Windows.
+
+### Deploy the DLL
+
+Once the DLL is generated, copy it to your Windows target machine for use.
+
+## Test the DLL
 
 You can test the DLL using a small tool that invokes functions from a DLL. Hereâ€™s an example:
 
@@ -37,51 +52,55 @@ You can test the DLL using a small tool that invokes functions from a DLL. Hereâ
 package main
 
 import (
-	"flag"
-	"fmt"
-	"syscall"
+ "flag"
+ "fmt"
+ "syscall"
 )
 
 func main() {
-	dll_file := flag.String("dll", "", "Load this DLL file")
-	func_name := flag.String("func", "", "Call this function")
-	flag.Parse()
-	dllPath := *dll_file
-	procName := *func_name
+ dll_file := flag.String("dll", "", "Load this DLL file")
+ func_name := flag.String("func", "", "Call this function")
+ flag.Parse()
+ dllPath := *dll_file
+ procName := *func_name
 
-	// Load the DLL
-	dll, err := syscall.LoadLibrary(dllPath)
-	if err != nil {
-		fmt.Println("Error loading DLL:", err)
-		return
-	}
-	defer syscall.FreeLibrary(dll)
+ // Load the DLL
+ dll, err := syscall.LoadLibrary(dllPath)
+ if err != nil {
+  fmt.Println("Error loading DLL:", err)
+  return
+ }
+ defer syscall.FreeLibrary(dll)
 
-	// Get the function address
-	proc, err := syscall.GetProcAddress(dll, procName)
-	if err != nil {
-		fmt.Println("Error getting function address:", err)
-		return
-	}
+ // Get the function address
+ proc, err := syscall.GetProcAddress(dll, procName)
+ if err != nil {
+  fmt.Println("Error getting function address:", err)
+  return
+ }
 
-	// Call the function
-	_, _, _ = syscall.SyscallN(proc, 0, 0, 0, 0)
+ // Call the function
+ _, _, _ = syscall.SyscallN(proc, 0, 0, 0, 0)
 }
 ```
 
 To build and run this tool:
 
-1. **Enable Logging**: In PowerShell, enable logging so you can confirm that the agent is running:
+### Enable Logging
 
-   ```powershell
-   $env:VERBOSE='true'
-   ```
+In PowerShell, enable logging so you can confirm that the agent is running:
 
-2. **Run the Tool**: Use the following command to call the `main` function from your `emp3r0r.dll`:
+```powershell
+$env:VERBOSE='true'
+```
 
-   ```powershell
-   .\rundll.exe -func main -dll emp3r0r.dll
-   ```
+### Run the Tool
+
+Use the following command to call the `main` function from your `emp3r0r.dll`:
+
+```powershell
+.\rundll.exe -func main -dll emp3r0r.dll
+```
 
 Alternatively, you can also invoke the DLL using `rundll32.exe`:
 
