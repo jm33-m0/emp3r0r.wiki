@@ -8,7 +8,7 @@ Prepare your environment by configuring the agent build options as you would for
 
 ## Generate Shellcode
 
-- Run `use gen_agent` command.
+- Run `generate` command.
 - Set `payload_type` to `windows_executable`.
 - Adjust any required configurable options.
 - Execute the `run` command.

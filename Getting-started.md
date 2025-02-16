@@ -73,24 +73,8 @@ emp3r0r
 
 ### Generate Agent Executables
 
-Enter the agent builder:
-
 ```bash
-use gen_agent
-```
-
-Set desired options for the agent using the `set <option> <value>` command:
-
-#### Example: Set the C2 server address
-
-```bash
-set cc_host example.com
-```
-
-Once configurations are set, generate the agent binary:
-
-```bash
-run
+generate -h
 ```
 
 The agent binary will be saved in `~/.emp3r0r`.
@@ -113,22 +97,14 @@ Secure communication using HTTP2 over TLS is enabled by default.
 
 **Defeats JA3 Fingerprinting**: The traffic is obfuscated to avoid detection by SSL/TLS client fingerprinting techniques like JA3.
 
-### Shadowsocks with Optional KCP
+### KCP
 
-**Shadowsocks**: Obfuscates traffic using the AEAD_CHACHA20_POLY1305 cipher, making it difficult to detect.
+**KCP**: A fast UDP tunnel with encryption.
 
-**KCP**: Can be optionally enabled for UDP traffic optimization.
-
-#### To enable Shadowsocks with KCP
+#### To enable KCP
 
 ```bash
-set shadowsocks on
-```
-
-#### To enable Shadowsocks without KCP
-
-```bash
-set shadowsocks bare
+generate --cc 1.2.3.4 --kcp
 ```
 
 ### TOR (Onion Routing)
@@ -159,7 +135,7 @@ This will give you the `.onion` address, for example: `cc.onion`.
 When generating the agent, use the TOR `.onion` address as the C2 server address:
 
 ```bash
-set cc_host cc.onion
+generate --cc cc.onion --proxy "socks5://127.0.0.1:9050"
 ```
 
 This ensures the agent connects through TOR. Ensure TOR proxy (`socks5://127.0.0.1:9050`) is running on the target system before launching the agent.
@@ -206,7 +182,7 @@ location /emp3r0r {
 When generating the agent, use your domain as the C2 server address. For example, if you are using Cloudflare:
 
 ```bash
-set cc_host wss://yourcdn.com/emp3r0r
+generate --cc wss://yourcdn.com/emp3r0r
 ```
 
 #### Running the C2 Server with CDN Support
@@ -291,5 +267,5 @@ Start a TOR proxy on the target system, and then run the agent:
 Use your domain name as the C2 server and specify the CDN proxy when generating the agent:
 
 ```bash
-set cc_host wss://yourcdn.com/emp3r0r
+generate --cc wss://yourcdn.com/emp3r0r
 ```
