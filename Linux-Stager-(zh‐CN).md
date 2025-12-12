@@ -17,18 +17,18 @@ stager 通过 emp3r0r 控制台中的 `stager` 模块进行配置。
 
 ### 选项
 
-| 选项            | 描述                                                 | 默认值  |
-| :-------------- | :--------------------------------------------------- | :------ |
-| `BUILD_EXE`     | 构建为可执行文件 (`yes`) 或共享对象 (`no`)。         | `no`    |
-| `ARCH`          | 目标架构 (`amd64`, `386`, `arm`, `riscv64`)。        | `amd64` |
-| `DOWNLOAD_HOST` | 托管 payload 的 HTTP 服务器 (例如 `192.168.1.100`)。 |         |
-| `DOWNLOAD_PORT` | HTTP 服务器的端口。                                  | `8000`  |
-| `DOWNLOAD_PATH` | 服务器上 payload 的路径 (例如 `/agent`)。            | `/`     |
-| `DOWNLOAD_KEY`  | 用于加密 payload 的 AES 密钥。                       |         |
+| 选项            | 描述                                             | 默认值  |
+| :-------------- | :----------------------------------------------- | :------ |
+| `BUILD_EXE`     | 构建为可执行文件 (`yes`) 或共享对象 (`no`)。     | `no`    |
+| `ARCH`          | 目标架构 (`amd64`, `386`, `arm`, `riscv64`)。    | `amd64` |
+| `DOWNLOAD_HOST` | 托管 payload 的 emp3r0r 监听器（或其反向代理）。 |         |
+| `DOWNLOAD_PORT` | HTTP 服务器的端口。                              | `8000`  |
+| `DOWNLOAD_PATH` | 服务器上 payload 的路径 (例如 `/agent`)。        | `/`     |
+| `DOWNLOAD_KEY`  | 用于加密 payload 的 AES 密钥。                   |         |
 
 ## 使用方法
 
-1.  **启动监听器**：提供加密的 agent payload（可用 `emp3r0r-listener`）。
+1.  **启动监听器**：用 emp3r0r 监听器提供加密的 agent payload（可以做反向代理，但 stager 无法从任意服务器下载）。
 2.  **配置 Stager**：
     ```bash
     use stager

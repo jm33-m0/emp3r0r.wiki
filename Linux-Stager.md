@@ -17,18 +17,17 @@ The stager is configured via the `stager` module in the emp3r0r console.
 
 ### Options
 
-| Option          | Description                                                  | Default |
-| :-------------- | :----------------------------------------------------------- | :------ |
-| `BUILD_EXE`     | Build as an executable (`yes`) or shared object (`no`).      | `no`    |
-| `ARCH`          | Target architecture (`amd64`, `386`, `arm`, `riscv64`).      | `amd64` |
-| `DOWNLOAD_HOST` | The HTTP server hosting the payload (e.g., `192.168.1.100`). |         |
-| `DOWNLOAD_PORT` | The port of the HTTP server.                                 | `8000`  |
-| `DOWNLOAD_PATH` | The path to the payload on the server (e.g., `/agent`).      | `/`     |
-| `DOWNLOAD_KEY`  | The AES key used to encrypt the payload.                     |         |
+| Option          | Description                                                             | Default |
+| :-------------- | :---------------------------------------------------------------------- | :------ |
+| `BUILD_EXE`     | Build as an executable (`yes`) or shared object (`no`).                 | `no`    |
+| `DOWNLOAD_HOST` | The emp3r0r listener that hosts the payload (or a reverse proxy to it). |         |
+| `DOWNLOAD_PORT` | The port of the HTTP server.                                            | `8000`  |
+| `DOWNLOAD_PATH` | The path to the payload on the server (e.g., `/agent`).                 | `/`     |
+| `DOWNLOAD_KEY`  | The AES key used to encrypt the payload.                                |         |
 
 ## Usage
 
-1.  **Start the Listener**: Serve the encrypted agent payload (e.g., with `emp3r0r-listener`).
+1.  **Start the Listener**: Serve the encrypted agent payload with the emp3r0r listener (you can reverse proxy it, but the stager cannot pull from arbitrary servers).
 2.  **Configure Stager**:
     ```bash
     use stager
@@ -37,7 +36,6 @@ The stager is configured via the `stager` module in the emp3r0r console.
     set DOWNLOAD_PATH /agent.enc
     set DOWNLOAD_KEY my_secret_key
     set BUILD_EXE no
-    set ARCH amd64
     run
     ```
     Pair this with an agent built using conditional C2 flags so it only calls home when your indicator is up:

@@ -44,7 +44,7 @@ generate --type linux_executable --arch amd64 \
 
 结合 stager + 条件 C2：stager 只在内存解密 agent，agent 在指示器确认前不连 C2。
 
-1. **启动监听器**：提供加密的 agent payload（可用 `emp3r0r-listener`）。
+1. **启动监听器**：用 `emp3r0r-listener` 提供加密的 agent payload；可在前面挂反向代理 (Nginx/CDN)，但 listener 必须作为源站。
 2. **配置 Stager**：在控制台 `use stager`，设置 `DOWNLOAD_HOST/PORT/PATH/KEY`、`BUILD_EXE`、`ARCH`，`run` 生成 stager。
 3. **配套生成 agent**：在控制台用上面的 `generate --indicator ... --indicator-wait-max > 0` 示例生成带条件 C2 的 agent。
 4. **部署到目标**：上传 `stager.so`（优先）或可执行版。

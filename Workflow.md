@@ -44,8 +44,8 @@ The generated agent is saved under `~/.emp3r0r` (default workspace).
 
 Use the stager to keep the full agent encrypted at rest and only decrypt in memory on the target.
 
-1. **Host the encrypted payload**: From the console, run `use stager`, set `DOWNLOAD_HOST`, `DOWNLOAD_PORT`, `DOWNLOAD_PATH`, `DOWNLOAD_KEY`, choose `BUILD_EXE`/`ARCH`, then `run` to build the stager and place the encrypted payload on your HTTP host.
-2. **Serve the payload**: Use `emp3r0r-listener` or any HTTP server to serve the encrypted payload at the configured path.
+1. **Host the encrypted payload**: From the console, run `use stager`, set `DOWNLOAD_HOST`, `DOWNLOAD_PORT`, `DOWNLOAD_PATH`, `DOWNLOAD_KEY`, choose `BUILD_EXE`/`ARCH`, then `run` to build the stager and place the encrypted payload on the emp3r0r listener (you can put a reverse proxy in front of it).
+2. **Serve the payload**: Serve it via the emp3r0r listener (optionally behind a reverse proxy); the stager cannot download from arbitrary servers.
 3. **Deploy stager to target**: Drop `stager.so` (preferred) or the executable to the target.
 4. **Execute**: For `.so`, load via `LD_PRELOAD=./stager.so <benign_cmd>`; for exe, run it directly. The stager fetches, decrypts, and runs the agent in memory, then obeys the conditional C2 indicator before contacting C2.
 
