@@ -102,13 +102,22 @@ Replace `<C2_PUBLIC_IP>` with your server's IP if necessary:
 emp3r0r client --c2-port 12345 --server-wg-key 'key...' --c2-host your.domain.com
 ```
 
-### Generate Agent Executables
+### Generate Agent Executables (enable Conditional C2)
+
+Use `generate` from the console and set an indicator URL plus non-zero wait windows so agents only talk when the indicator is live.
 
 ```bash
-generate -h
+# From the emp3r0r console
+generate --type linux_executable --arch amd64 \
+    --indicator https://example.com/ok.txt \
+    --indicator-wait-min 60 --indicator-wait-max 180
 ```
 
-The agent binary will be saved in `~/.emp3r0r`.
+- `--indicator` sets the URL to poll before contacting C2.
+- `--indicator-wait-min/--indicator-wait-max` define the randomized backoff; **wait-max must be > 0** or conditional C2 is disabled.
+- Combine with `--proxy`, `--cdn`, or `--kcp` as needed. See `generate -h` for all flags.
+
+The agent binary is saved under `~/.emp3r0r` (workspace default).
 
 ---
 
