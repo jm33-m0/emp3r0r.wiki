@@ -4,13 +4,13 @@ emp3r0r is a post-exploitation framework for Linux systems.
 
 ## Documentation
 
--   [Getting Started](Getting-started.md)
--   [Workflow](Workflow.md) - Overview of how to use emp3r0r.
--   [Console Interface](Console-Interface.md) - Guide to the command-line interface.
--   [Linux Stager](Linux-Stager.md) - Using the stager for payload delivery.
--   [Listener](Listener.md) - Setting up HTTP listeners.
--   [Agent Side Proxy and Port Mapping](Agent-Side-Proxy-and-Port-Mapping.md)
--   [Terminal UI](Terminal-UI.md)
+-   [Getting Started](https://github.com/jm33-m0/emp3r0r/wiki/Getting-started)
+-   [Workflow](https://github.com/jm33-m0/emp3r0r/wiki/Workflow) - Overview of how to use emp3r0r.
+-   [Console Interface](https://github.com/jm33-m0/emp3r0r/wiki/Console-Interface) - Guide to the command-line interface.
+-   [Linux Stager](https://github.com/jm33-m0/emp3r0r/wiki/Linux-Stager) - Using the stager for payload delivery.
+-   [Listener](https://github.com/jm33-m0/emp3r0r/wiki/Listener) - Setting up HTTP listeners.
+-   [Agent Side Proxy and Port Mapping](https://github.com/jm33-m0/emp3r0r/wiki/Agent-Side-Proxy-and-Port-Mapping)
+-   [Terminal UI](https://github.com/jm33-m0/emp3r0r/wiki/Terminal-UI)
 
 ## Features
 
