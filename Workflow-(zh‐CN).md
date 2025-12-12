@@ -8,13 +8,13 @@ C2 服务器是管理 agent 的中心枢纽。
 
 ```bash
 # 启动 C2 服务器
-emp3r0r server
+emp3r0r server --c2-hosts 'your.domain.com' --port 12345 --operators 2
 ```
 
 然后，在新的终端窗口（或 tmux 窗格）中，启动客户端控制台：
 
 ```bash
-emp3r0r
+emp3r0r client --c2-port 12345 --server-wg-key 'key...' --c2-host your.domain.com
 ```
 
 这将启动控制台界面。

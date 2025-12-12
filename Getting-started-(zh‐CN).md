@@ -109,14 +109,6 @@ generate -h
 
 agent 二进制文件将保存在 `~/.emp3r0r` 中。
 
-### 升级 Agent
-
-要升级已连接目标上的 agent：
-
-```bash
-upgrade_agent
-```
-
 ---
 
 ## 通信方式

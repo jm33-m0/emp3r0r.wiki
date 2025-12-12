@@ -12,7 +12,7 @@ You can then use this proxy to access network resources on the agent side.
 
 1. Type `use run_proxy`.
 2. Set the `port` you want (e.g., `8080`).
-3. (Optional) Set `bind_addr` to bind to a specific interface (default `127.0.0.1`).
+3. (Optional) Set `status` to `on` to start the proxy (or `off` to stop).
 4. Type `run`.
 5. The proxy server requires authentication. The username is the `ShadowsocksLocalSocksPort` and the password is the `Password` defined in your `emp3r0r.json` config file (or `RuntimeConfig`).
 6. Now, you can use the proxy with the URL format: `socks5://username:password@1.2.3.4:8080`.

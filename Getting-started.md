@@ -110,14 +110,6 @@ generate -h
 
 The agent binary will be saved in `~/.emp3r0r`.
 
-### Upgrade Agents
-
-To upgrade an agent on a connected target:
-
-```bash
-upgrade_agent
-```
-
 ---
 
 ## Communication Methods

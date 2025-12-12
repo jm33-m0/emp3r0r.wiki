@@ -12,7 +12,7 @@
 
 1. 输入 `use run_proxy`。
 2. 设置您想要的端口（例如 `8080`）。
-3. (可选) 设置 `bind_addr` 以绑定到特定接口（默认为 `127.0.0.1`）。
+3. (可选) 将 `status` 设置为 `on` 以启动代理（或 `off` 以停止）。
 4. 输入 `run`。
 5. 代理服务器需要认证。用户名是 `ShadowsocksLocalSocksPort`，密码是您在 `emp3r0r.json` 配置文件（或 `RuntimeConfig`）中定义的 `Password`。
 6. 现在，您可以使用如下格式的代理：`socks5://用户名:密码@1.2.3.4:8080`。

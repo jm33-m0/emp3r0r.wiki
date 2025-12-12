@@ -8,10 +8,12 @@ Prepare your environment by configuring the agent build options as you would for
 
 ## Generate Shellcode
 
-- Run `generate` command.
-- Set `payload_type` to `windows_executable`.
-- Adjust any required configurable options.
-- Execute the `run` command.
+- Run `generate` command with `windows_executable` type.
+- The shellcode generation is handled automatically for this payload type.
+
+```bash
+generate --type windows_executable --arch amd64
+```
 
 ## Output
 

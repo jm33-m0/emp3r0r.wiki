@@ -2,7 +2,15 @@
 
 从版本 [v1.49.0](https://github.com/jm33-m0/emp3r0r/releases/tag/v1.49.0) 开始，emp3r0r 支持 DLL agent 和 Linux 共享对象 agent。这是一种可以加载到目标进程中的新型 agent，比传统 agent 更隐蔽。
 
-生成 DLL agent 时，您需要将 `payload_type` 设置为 `windows_dll` 或 `linux_so` 并正常运行 `run`。您将获得一个 DLL 文件以投递到目标机器。DLL agent 可以使用 `rundll32` 或 `regsvr32` 加载到目标进程中，它将连接回 C2 服务器。
+生成 DLL agent 时，您需要使用带有相应 `--type` 标志的 `generate` 命令。
+
+```bash
+generate --type windows_dll --arch amd64
+# 或者对于 Linux 共享对象
+generate --type linux_so --arch amd64
+```
+
+您将获得一个 DLL/SO 文件以投递到目标机器。DLL agent 可以使用 `rundll32` 或 `regsvr32` 加载到目标进程中，它将连接回 C2 服务器。
 
 DLL 文件会很大，您可以使用 `upx` 打包它，或者在投递前使用 stager 对其进行压缩。
 

@@ -8,10 +8,12 @@
 
 ## 生成 Shellcode
 
-- 运行 `generate` 命令。
-- 将 `payload_type` 设置为 `windows_executable`。
-- 调整任何所需的配置选项。
-- 执行 `run` 命令。
+- 使用 `windows_executable` 类型运行 `generate` 命令。
+- 此 payload 类型会自动处理 shellcode 生成。
+
+```bash
+generate --type windows_executable --arch amd64
+```
 
 ## 输出
 

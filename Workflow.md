@@ -8,13 +8,13 @@ The C2 server is the central hub for managing agents.
 
 ```bash
 # Start the C2 server
-emp3r0r server
+emp3r0r server --c2-hosts 'your.domain.com' --port 12345 --operators 2
 ```
 
 Then, in a new terminal window (or tmux pane), start the client console:
 
 ```bash
-emp3r0r
+emp3r0r client --c2-port 12345 --server-wg-key 'key...' --c2-host your.domain.com
 ```
 
 This will launch the console interface.
