@@ -15,35 +15,50 @@ It supports a variety of transport mechanisms for secure communication.
 
 ## Installation
 
-### Download and Install
+### Option 1: Quick Installation (Recommended)
 
-#### Option 1: Clone and build from source
+This script automatically downloads the latest release, verifies the checksum, and installs dependencies.
 
 ```bash
-# clone the repository and build
-git clone https://github.com/jm33-m0/emp3r0r.git && cd ./emp3r0r/core && ./emp3r0r --release
-# unarchive the release tarball and install
-tar -xvf emp3r0r.tar.zst && cd emp3r0r-build && sudo ./emp3r0r --install
+curl -sL https://raw.githubusercontent.com/jm33-m0/emp3r0r/master/install.sh | bash
 ```
 
-#### Option 2: Download the latest release
+### Option 2: Build from Source
 
-Download from [emp3r0r releases](https://github.com/jm33-m0/emp3r0r/releases).
-
-Extract files and install:
+If you prefer to build from source:
 
 ```bash
-cd emp3r0r-build && sudo ./emp3r0r --install
+# Clone the repository
+git clone https://github.com/jm33-m0/emp3r0r.git
+cd emp3r0r/core
+
+# Build and install
+# This will install dependencies (like zig) and compile the project
+./build.sh --install
+```
+
+### Option 3: Manual Release Installation
+
+Download the latest release from [emp3r0r releases](https://github.com/jm33-m0/emp3r0r/releases).
+
+```bash
+# Extract the release
+tar -I zstd -xvf emp3r0r.tar.zst
+cd emp3r0r-build
+
+# Install
+sudo ./build.sh --install
 ```
 
 ### Custom Installation
 
-By default, emp3r0r installs to `/usr/local/lib/emp3r0r`.
+By default, emp3r0r installs to `/usr/local/bin` and `/usr/local/lib/emp3r0r`.
 
 To install in a custom directory:
 
 ```bash
-PREFIX=/custom/path ./emp3r0r --install
+export PREFIX=/custom/path
+./build.sh --install
 ```
 
 ### Launch C2 UI
@@ -63,12 +78,28 @@ upgrade_cc
 
 ## Configuring and Running emp3r0r C2
 
-### Start C2 Server
+### 1. Initialize the Server
 
-After installation, run the following command to launch the C2 UI:
+Run the server command to set up the C2 listener and operator interface. You can specify the C2 domain/IP, port, and number of operator configs to generate.
 
 ```bash
-emp3r0r
+emp3r0r server --c2-hosts 'your.domain.com' --port 12345 --operators 2
+```
+
+This command deploys emp3r0r with:
+
+- HTTP2/TLS agent listener on a randomized port.
+- WireGuard operator service.
+- Operator mTLS server.
+
+### 2. Connect as Operator
+
+The server output will provide a connection command. Copy it and run it in a separate terminal (or tmux pane) to connect the client UI.
+
+Replace `<C2_PUBLIC_IP>` with your server's IP if necessary:
+
+```bash
+emp3r0r client --c2-port 12345 --server-wg-key 'key...' --c2-host your.domain.com
 ```
 
 ### Generate Agent Executables
