@@ -23,8 +23,9 @@ stager 通过 emp3r0r 控制台中的 `stager` 模块进行配置。
 | `ARCH`          | 目标架构 (`amd64`, `386`, `arm`, `riscv64`)。    | `amd64` |
 | `DOWNLOAD_HOST` | 托管 payload 的 emp3r0r 监听器（或其反向代理）。 |         |
 | `DOWNLOAD_PORT` | HTTP 服务器的端口。                              | `8000`  |
-| `DOWNLOAD_PATH` | 服务器上 payload 的路径 (例如 `/agent`)。        | `/`     |
+| `DOWNLOAD_PATH` | 服务器上 payload 的路径 (例如 `/agent`), 仅用于 HTTP。        | `/`     |
 | `DOWNLOAD_KEY`  | 用于加密 payload 的 AES 密钥。                   |         |
+| `LISTENER_TYPE` | 监听器协议类型: `HTTP`, `TCP`, 或 `UDP`。                         | `HTTP`  |
 
 ## 使用方法
 

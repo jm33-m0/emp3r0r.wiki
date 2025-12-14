@@ -20,10 +20,12 @@ The stager is configured via the `stager` module in the emp3r0r console.
 | Option          | Description                                                             | Default |
 | :-------------- | :---------------------------------------------------------------------- | :------ |
 | `BUILD_EXE`     | Build as an executable (`yes`) or shared object (`no`).                 | `no`    |
+| `ARCH`          | Target architecture (`amd64`, `386`, `arm`, `riscv64`).                   | `amd64` |
 | `DOWNLOAD_HOST` | The emp3r0r listener that hosts the payload (or a reverse proxy to it). |         |
 | `DOWNLOAD_PORT` | The port of the HTTP server.                                            | `8000`  |
-| `DOWNLOAD_PATH` | The path to the payload on the server (e.g., `/agent`).                 | `/`     |
+| `DOWNLOAD_PATH` | The path to the payload on the server (e.g., `/agent`), HTTP only.      | `/`     |
 | `DOWNLOAD_KEY`  | The AES key used to encrypt the payload.                                |         |
+| `LISTENER_TYPE` | Listener protocol type: `HTTP`, `TCP`, or `UDP`.                        | `HTTP`  |
 
 ## Usage
 
