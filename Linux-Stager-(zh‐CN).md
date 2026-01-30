@@ -2,6 +2,11 @@
 
 emp3r0r 为 Linux 提供了两种类型的 stager：标准的 `stager` 模块和高级的 `shellcode_stager` 模块。
 
+> [!IMPORTANT]
+> **推荐方法**：`shellcode_stager` 是在 Linux 目标上运行 emp3r0r 的**强烈推荐**方式。它通过将 agent 完全加载到共享内存中，避免留下磁盘痕迹，提供了卓越的隐蔽性。
+> 
+> **操作安全 (OpSec)**：强烈建议用户在编译前**修改 stager 源代码**（位于 `core/modules/stager/` 和 `core/modules/shellcode_stager/`）。自定义代码有助于规避静态检测和行为分析。
+
 ## 标准 Stager (`stager`)
 
 Linux stager 是一个小型可执行文件或共享库，旨在下载并执行完整的 emp3r0r agent payload。它支持 AES 加密和压缩，以规避检测并确保安全投递。
@@ -78,9 +83,12 @@ stager 通过 emp3r0r 控制台中的 `stager` 模块进行配置。
 
 ### 特性
 
-- **内存加载**：直接从内存加载 ELF 二进制文件。
+- **内存加载**：直接从内存加载 ELF 二进制文件 (类似于 sRDI)。
 - **加密与压缩**：支持 payload 的 AES 加密和压缩。
 - **多种协议**：支持 HTTP、TCP 和 UDP 协议进行 payload 投递。
+- **共享内存执行**：在共享内存空间中执行 agent，允许 stager 管理 agent 的生命周期（例如挂起和恢复）。
+- **自挂起与 Payload 旋转**：agent 可以自行挂起并通知 stager 在空闲时使用新的 XOR 密钥重新加密（旋转）内存中的 payload，通过周期性旋转来规避内存扫描。
+- **库覆盖 (Library Stomping)**：可以覆盖内存中现有的系统库来托管 agent/模块，完成后恢复原始映射。
 
 ### 配置
 

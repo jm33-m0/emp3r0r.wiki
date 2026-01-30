@@ -59,3 +59,35 @@ Minimal COFF example:
   }
 }
 ```
+
+## Linux BOF Support
+
+On Linux, emp3r0r achieves BOF-like modularity by loading ELF object files (`.o`) directly into memory. This allows for stealthy execution of small, specialized modules without touching disk.
+
+The JSON schema remains similar to COFF modules:
+
+```json
+{
+  "name": "linux_bof_module",
+  "platform": "linux",
+  "arch": "amd64",
+  "type": "coff",
+  "coff": {
+    "source": "local_bof.o",
+    "export": "go",
+    "args": []
+  }
+}
+```
+
+## In-Memory Helpers
+
+### System Information (`sysinfo`)
+The `sysinfo` command (or `!sysinfo` for agent-side use) provides a comprehensive overview of the target system, including OS details, hardware info, and networking configuration, all collected with minimal overhead.
+
+### Memory-Backed File System (`mem://`)
+emp3r0r implements a transparent, memory-backed file system for agent operations.
+- **Prefix**: Use the `mem://` prefix to target memory storage (e.g., `put local_file mem://remote_name`).
+- **Encryption**: Files are transparently encrypted in memory.
+- **Auto-spill**: If memory consumption exceeds limits, files automatically spill to encrypted disk storage.
+- **PTY Support**: In-memory ELF execution supports full PTY, enabling interactive shells for tools run entirely from memory.

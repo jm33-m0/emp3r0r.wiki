@@ -2,6 +2,11 @@
 
 emp3r0r provides two types of stagers for Linux: the standard `stager` module and the advanced `shellcode_stager` module.
 
+> [!IMPORTANT]
+> **Recommended Method**: `shellcode_stager` is the **highly recommended** way to run emp3r0r on Linux targets. It offers superior stealth by loading the agent entirely in shared memory, avoiding disk artifacts.
+> 
+> **Operational Security (OpSec)**: Users are strongly advised to **modify the stager source code** (found in `core/modules/stager/` and `core/modules/shellcode_stager/`) before compilation. Customizing the code helps evade static detections and behavioral analysis.
+
 ## Standard Stager (`stager`)
 
 The standard Linux stager is a small executable or shared library designed to download and execute the full emp3r0r agent payload. It supports AES encryption and compression to evade detection and ensure secure delivery.
@@ -77,9 +82,12 @@ The `shellcode_stager` module is an advanced stager that loads the agent payload
 
 ### Features
 
-- **In-Memory Loading**: Loads ELF binaries directly from memory.
+- **In-Memory Loading**: Loads ELF binaries directly from memory (sRDI-like).
 - **Encryption & Compression**: Supports AES encryption and compression for the payload.
 - **Multiple Protocols**: Supports HTTP, TCP, and UDP for payload delivery.
+- **Shared Memory Execution**: Executes the agent in a shared memory space, allowing the stager to manage the agent's lifecycle (e.g., suspension and resumption).
+- **Self-Suspension & Payload Rotation**: The agent can suspend itself and signal the stager to re-encrypt (rotate) the payload in memory with a new XOR key while idle, periodically rotating to evade memory scanners.
+- **Library Stomping**: Can stomp (overwrite) existing system libraries in memory to host the agent/modules, restoring the original mappings when finished.
 
 ### Configuration
 

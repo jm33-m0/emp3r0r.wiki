@@ -10,11 +10,16 @@ emp3r0r is a post-exploitation framework for Linux systems.
 -   [Linux Stager](https://github.com/jm33-m0/emp3r0r/wiki/Linux-Stager) - Using the stager for payload delivery.
 -   [Listener](https://github.com/jm33-m0/emp3r0r/wiki/Listener) - Setting up HTTP listeners.
 -   [Agent Side Proxy and Port Mapping](https://github.com/jm33-m0/emp3r0r/wiki/Agent-Side-Proxy-and-Port-Mapping)
+-   [Modules](https://github.com/jm33-m0/emp3r0r/wiki/Modules) - JSON schema and in-memory features.
 -   [Terminal UI](https://github.com/jm33-m0/emp3r0r/wiki/Terminal-UI)
+-   [Customizable Transport](https://github.com/jm33-m0/emp3r0r/wiki/Customizable-Transport) - Configuration reference and transport customization.
 
 ## Features
 
--   **Stealth**: Designed to be stealthy and hard to detect.
--   **Modules**: Extensible module system.
--   **Pivoting**: Built-in proxy and port forwarding.
+-   **Advanced Stealth**: Designed to be stealthy and hard to detect, featuring:
+    -   **Shared Memory Execution**: Stager-managed agent execution with process resumption.
+    -   **Module Stomping**: Configurable library stomping for in-memory module execution.
+    -   **XOR Obfuscation**: Periodic payload rotation to obfuscate the stager while idle.
+-   **Modules**: Extensible module system supporting scripts, native binaries, and **Linux/Windows BOFs**.
+-   **Pivoting**: Built-in proxy and port forwarding with **customizable transport paths** and traffic shaping.
 
