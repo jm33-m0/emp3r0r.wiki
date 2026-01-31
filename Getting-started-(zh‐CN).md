@@ -54,7 +54,7 @@ tar -I zstd -xvf emp3r0r.tar.zst
 cd emp3r0r-build
 
 # 安装
-sudo ./build.sh --install
+sudo ./build.sh --install-only
 ```
 
 ### 自定义安装
