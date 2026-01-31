@@ -17,7 +17,7 @@ emp3r0r 框架提供多种协议的监听器，用于提供 payload 服务：
 
 - **推荐部署方式**：将独立监听器部署在*非 C2 服务器*的系统上，以提高操作安全性。
 - **最佳配置**：使用 `http_aes_compressed` 监听器以增强安全性和 HTTP 协议兼容性。
-- **Stager**：使用 [Linux Stager](<Linux-Stager-(zh‐CN).md>) 下载并执行 payload。
+- **Stager**：使用 [Linux Stager](Linux-Stager-(zh‐CN)) 下载并执行 payload。
   - stager 源代码位于 [`core/modules/stager/stager.c`](https://github.com/jm33-m0/emp3r0r/blob/master/core/modules/stager/stager.c)。
   - 在 Makefile 中使用 `LISTENER_TYPE` 设置为 HTTP、TCP 或 UDP 来构建对应的 stager。
 

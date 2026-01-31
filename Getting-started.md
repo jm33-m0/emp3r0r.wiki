@@ -13,10 +13,10 @@ It supports a variety of transport mechanisms for secure communication.
 
 > [!TIP]
 > **Explore More**:
-> - [Customizable Transport](Customizable-Transport.md): Detail your C2 paths and traffic shaping.
-> - [Modules](Modules.md): Learn about the extensible module system and Linux BOF support.
-> - [Linux Stager](Linux-Stager.md): Detailed guide on standard and shellcode stagers.
-> - [Terminal UI](Terminal-UI.md): Master the emp3r0r console.
+> - [Customizable Transport](Customizable-Transport): Detail your C2 paths and traffic shaping.
+> - [Modules](Modules): Learn about the extensible module system and Linux BOF support.
+> - [Linux Stager](Linux-Stager): Detailed guide on standard and shellcode stagers.
+> - [Terminal UI](Terminal-UI): Master the emp3r0r console.
 
 ---
 
@@ -140,7 +140,7 @@ set DOWNLOAD_PORT 8080
 run
 ```
 
-See the [Linux Stager](Linux-Stager.md) page for detailed instructions on using and customizing stagers.
+See the [Linux Stager](Linux-Stager) page for detailed instructions on using and customizing stagers.
 
 ---
 

@@ -17,7 +17,7 @@ The emp3r0r framework provides listeners for serving payloads over multiple prot
 
 - **Recommended Deployment**: Use the standalone listener on a system _other than the C2 server_ for better operational security.
 - **Optimal Configuration**: Employ the `http_aes_compressed` listener for enhanced security and HTTP protocol compatibility.
-- **Stager**: Use the [Linux Stager](Linux-Stager.md) to download and execute the payload.
+- **Stager**: Use the [Linux Stager](Linux-Stager) to download and execute the payload.
   - The stager source code is located in [`core/modules/stager/stager.c`](https://github.com/jm33-m0/emp3r0r/blob/master/core/modules/stager/stager.c).
   - Build the stager with `LISTENER_TYPE` set to HTTP, TCP, or UDP in the Makefile.
 

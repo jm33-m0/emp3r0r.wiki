@@ -13,10 +13,10 @@
 
 > [!TIP]
 > **探索更多**：
-> - [可自定义传输](Customizable-Transport-(zh‐CN).md)：详细了解 C2 路径和流量整形。
-> - [模块](Modules-(zh‐CN).md)：了解可扩展的模块系统和 Linux BOF 支持。
-> - [Linux Stager](Linux-Stager-(zh‐CN).md)：关于标准和 shellcode stager 的详细指南。
-> - [终端 UI](Terminal-UI-(zh‐CN).md)：掌握 emp3r0r 控制台。
+> - [可自定义传输](Customizable-Transport-(zh‐CN))：详细了解 C2 路径和流量整形。
+> - [模块](Modules-(zh‐CN))：了解可扩展的模块系统和 Linux BOF 支持。
+> - [Linux Stager](Linux-Stager-(zh‐CN))：关于标准和 shellcode stager 的详细指南。
+> - [终端 UI](Terminal-UI-(zh‐CN))：掌握 emp3r0r 控制台。
 
 ---
 
@@ -139,7 +139,7 @@ set DOWNLOAD_PORT 8080
 run
 ```
 
-有关使用和自定义 stager 的详细说明，请参阅 [Linux Stager](Linux-Stager-(zh‐CN).md) 页面。
+有关使用和自定义 stager 的详细说明，请参阅 [Linux Stager](Linux-Stager-(zh‐CN)) 页面。
 
 ---
 
