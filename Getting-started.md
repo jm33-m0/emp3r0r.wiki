@@ -22,6 +22,10 @@ It supports a variety of transport mechanisms for secure communication.
 
 ## Installation
 
+> [!IMPORTANT]
+> **Session Consistency**:
+> Consistency Alert: Mismatched C2 builds or session files will cause infrastructure failure. Use consistent deployments and `~/.emp3r0r` files.
+
 ### Option 1: Quick Installation (Recommended)
 
 This script automatically downloads the latest release, verifies the checksum, and installs dependencies.
