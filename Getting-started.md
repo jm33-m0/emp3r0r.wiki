@@ -115,13 +115,10 @@ Use `generate` from the console and set an indicator URL plus non-zero wait wind
 
 ```bash
 # From the emp3r0r console
-generate --type linux_executable --arch amd64 \
-    --indicator https://example.com/ok.txt \
-    --indicator-wait-min 60 --indicator-wait-max 180
+generate --type linux_executable --arch amd64
 ```
 
-- `--indicator` sets the URL to poll before contacting C2.
-- `--indicator-wait-min/--indicator-wait-max` define the randomized backoff; **wait-max must be > 0** or conditional C2 is disabled.
+- **Conditional C2**: Configure `PreflightURL` in `emp3r0r.json` to enable Hybrid Mode (Beaconing/Stream).
 - Combine with `--proxy`, `--cdn`, or `--kcp` as needed. See `generate -h` for all flags.
 
 The agent binary is saved under `~/.emp3r0r` (workspace default).
@@ -260,9 +257,26 @@ emp3r0r agents can connect to the C2 server through upstream proxies, including 
 
 ## Agent Options and Features
 
-### C2 Indicator
+### Conditional C2 & Hybrid Mode
 
-Configure a "legit" URL (e.g., `https://github.com`) to hide C2 traffic. The agent checks this URL to decide whether to connect to the C2 server.
+**What it is**:
+Conditional C2 (Hybrid Mode) transforms the agent's communication behavior from a persistent connection (Stream Mode) to a specialized beaconing pattern. Instead of maintaining a noisy, constant connection to the C2 server, the agent periodically checks a "Preflight" URL (e.g., a specific resource on a CDN or a compromised site) to see if it should "wake up".
+
+**Why use it**:
+1.  **Stealth**: Drastically reduces network noise. An idle agent only makes infrequent, innocent-looking HTTP requests (Preflight Checks).
+2.  **Safety**: Even if the C2 server is offline or blocked, the agent remains dormant and safe, only attempting to connect when the condition is met.
+3.  **Hybrid Efficiency**: When an operator is active and needs to work, the agent switches to **Stream Mode** (HTTP2 persistent connection) for real-time responsiveness. When the operator disconnects, the agent automatically reverts to the stealthy beaconing mode.
+
+**How it works**:
+1.  **Beaconing**: The agent sends a `PreflightRequest` to the configured `PreflightURL` at random intervals (defined by `PreflightIntervalMin` and `PreflightIntervalMax`).
+2.  **Validation**:
+    *   **Standalone Mode**: If using `emp3r0r-preflight` tool, it always returns "Allow".
+    *   **Integrated Mode**: The C2 server checks if **any operator is currently connected**. If yes, it returns success.
+3.  **Activation**: On success, the agent establishes the full C2 tunnel. On failure/timeout (no operator), it goes back to sleep.
+
+- **Configuration**: Set `PreflightURL`, `PreflightIntervalMin`, and `PreflightIntervalMax` in `emp3r0r.json`.
+- **Standalone Mode**: Use `emp3r0r-preflight` to host a Conditional C2 server that always allows connections (for testing).
+- **Integrated Mode**: The C2 server handles these requests natively.
 
 ### Auto Proxy
 

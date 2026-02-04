@@ -18,6 +18,10 @@ While focused on simplicity and performance, emp3r0r supports basic traffic shap
 
 These features, combined with **JA3 fingerprinting evasion** (via uTLS), allow agents to stay undetected in environments with basic traffic analysis.
 
+## Global Encryption
+
+All C2 traffic is transparently encrypted using **AES-GCM** with a global Pre-Shared Key (PSK). This ensures confidentiality and integrity regardless of the underlying transport (HTTP2, KCP, etc.).
+
 ## Configuration Reference
 
 Below is a reference of configuration keys used by the emp3r0r agent. These are typically managed automatically by the builder, but knowing them helps with manual customization.
@@ -36,9 +40,11 @@ Below is a reference of configuration keys used by the emp3r0r agent. These are 
 ### Stealth & Evasion
 | Key | Description |
 | :--- | :--- |
-| `CCIndicatorURL` | URL of the conditional C2 indicator. |
-| `CCIndicatorWaitMin` | Minimum wait time (seconds) before checking indicator. |
-| `CCIndicatorWaitMax` | Maximum wait time (seconds) before checking indicator. |
+| `PreflightURL` | URL for Conditional C2 check (Hybrid Mode). |
+| `PreflightMethod` | HTTP method for Conditional C2 check (e.g., POST). |
+| `PreflightHeaders` | Custom headers for the Conditional C2 request. |
+| `PreflightIntervalMin` | Minimum beacon interval (seconds) in Hybrid Mode. |
+| `PreflightIntervalMax` | Maximum beacon interval (seconds) in Hybrid Mode. |
 | `Jitter` | Percent jitter for check-in intervals. |
 | `PaddingMin` | Minimum randomized data padding for messages. |
 | `PaddingMax` | Maximum randomized data padding for messages. |
