@@ -18,6 +18,10 @@ emp3r0r 允许用户自定义传输路径和基础设施详情，以便更好地
 
 这些功能结合 **JA3 指纹识别规避** (通过 uTLS)，使 agent 在具有基础流量分析的环境中保持不被发现。
 
+## 全局加密 (Global Encryption)
+
+所有 C2 流量都使用 **AES-GCM** 和全局预共享密钥 (PSK) 进行透明加密。这确保了无论底层传输方式（HTTP2、KCP 等）如何，都能保证机密性和完整性。
+
 ## 配置参考 (Configuration Reference)
 
 以下是 emp3r0r agent 使用的配置键参考。这些通常由生成器自动管理，但了解它们有助于手动自定义。
@@ -36,9 +40,11 @@ emp3r0r 允许用户自定义传输路径和基础设施详情，以便更好地
 ### 隐蔽与规避 (Stealth & Evasion)
 | 键 | 描述 |
 | :--- | :--- |
-| `CCIndicatorURL` | 条件 C2 指示器 URL。 |
-| `CCIndicatorWaitMin` | 检查指示器前的最小等待时间 (秒)。 |
-| `CCIndicatorWaitMax` | 检查指示器前的最大等待时间 (秒)。 |
+| `PreflightURL` | 用于条件 C2 检查的 URL (混合模式)。 |
+| `PreflightMethod` | 条件 C2 检查的 HTTP 方法 (例如 POST)。 |
+| `PreflightHeaders` | 条件 C2 请求的自定义标头。 |
+| `PreflightIntervalMin` | 混合模式下的最小信标间隔 (秒)。 |
+| `PreflightIntervalMax` | 混合模式下的最大信标间隔 (秒)。 |
 | `Jitter` | 签到间隔的抖动百分比。 |
 | `PaddingMin` | 消息的最小随机数据填充。 |
 | `PaddingMax` | 消息的最大随机数据填充。 |
