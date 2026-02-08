@@ -27,7 +27,7 @@ It supports a variety of transport mechanisms for secure communication.
 
 ### Option 1: Quick Installation (Recommended)
 
-This script automatically downloads the latest release, verifies the checksum, and installs dependencies.
+This script automatically downloads the source code, installs dependencies (including Go and Zig), builds and installs emp3r0r.
 
 ```bash
 curl -sL https://raw.githubusercontent.com/jm33-m0/emp3r0r/master/install.sh | bash
@@ -47,18 +47,6 @@ cd emp3r0r/core
 ./build.sh --install
 ```
 
-### Option 3: Manual Release Installation
-
-Download the latest release from [emp3r0r releases](https://github.com/jm33-m0/emp3r0r/releases).
-
-```bash
-# Extract the release
-tar -I zstd -xvf emp3r0r.tar.zst
-cd emp3r0r-build
-
-# Install
-sudo ./build.sh --install-only
-```
 
 ### Custom Installation
 
@@ -76,13 +64,6 @@ export PREFIX=/custom/path
 Ensure `tmux` is installed to view the terminal UI. On the first run, a server certificate is generated,
 requiring input for the C2 server's name.
 
-### Upgrade C2 Server
-
-To upgrade the C2 server, run the following command:
-
-```bash
-upgrade_cc
-```
 
 ---
 

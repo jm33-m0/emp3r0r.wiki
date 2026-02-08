@@ -28,7 +28,7 @@
 
 ### 选项 1：快速安装（推荐）
 
-此脚本会自动下载最新版本，验证校验和，并安装依赖项。
+此脚本会自动下载源代码，安装依赖项（包括 Go 和 Zig），构建并安装 emp3r0r。
 
 ```bash
 curl -sL https://raw.githubusercontent.com/jm33-m0/emp3r0r/master/install.sh | bash
@@ -48,18 +48,6 @@ cd emp3r0r/core
 ./build.sh --install
 ```
 
-### 选项 3：手动安装发布版
-
-从 [emp3r0r releases](https://github.com/jm33-m0/emp3r0r/releases) 下载最新版本。
-
-```bash
-# 解压发布包
-tar -I zstd -xvf emp3r0r.tar.zst
-cd emp3r0r-build
-
-# 安装
-sudo ./build.sh --install-only
-```
 
 ### 自定义安装
 
@@ -76,13 +64,6 @@ export PREFIX=/custom/path
 
 确保已安装 `tmux` 以查看终端 UI。首次运行时，会生成服务器证书，需要输入 C2 服务器的名称。
 
-### 升级 C2 服务器
-
-要升级 C2 服务器，请运行以下命令：
-
-```bash
-upgrade_cc
-```
 
 ---
 
