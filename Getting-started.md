@@ -103,6 +103,8 @@ generate --type linux_executable --arch amd64
 ```
 
 - **Conditional C2**: Configure `PreflightURL` in `emp3r0r.json` to enable Hybrid Mode (Beaconing/Stream).
+- **P2P Mesh**: Use `--p2p` to enable the mesh stack for peer discovery and relay.
+- **Gateway Mode**: Use `--direct-c2` to enable P2P, direct C2 access, and preflight check simultaneously.
 - Combine with `--proxy`, `--cdn`, or `--kcp` as needed. See `generate -h` for all flags.
 
 The agent binary is saved under `~/.emp3r0r` (workspace default).
@@ -262,9 +264,13 @@ Conditional C2 (Hybrid Mode) transforms the agent's communication behavior from 
 - **Standalone Mode**: Use `emp3r0r-preflight` to host a Conditional C2 server that always allows connections (for testing).
 - **Integrated Mode**: The C2 server handles these requests natively.
 
-### Auto Proxy
+### P2P Mesh Network
 
-Agents can communicate and form a proxy chain using UDP broadcasting. This allows agents without direct internet access to route traffic through other connected agents.
+Agents can form a secure, decentralized mesh network using a gossip protocol (memberlist) for peer discovery and KCP for transport. This allows "Silent Nodes" (agents without direct internet access) to route traffic through "Gateway" agents (agents with direct C2 access).
+
+- **Discovery**: Uses hashicorp/memberlist-based gossip.
+- **Relay**: Agents act as relays for each other, forming a resilient network.
+- **Security**: Gossip is AES-encrypted, and relaying requires a C2-signed AgentToken.
 
 ### DNS over HTTPS (DoH)
 

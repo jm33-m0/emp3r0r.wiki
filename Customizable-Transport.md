@@ -73,13 +73,14 @@ Below is a reference of configuration keys used by the emp3r0r agent. These are 
 | `KCPClientPort` | Client port for KCP. |
 | `UseKCP` | Boolean to enable KCP for Shadowsocks transport. |
 | `SSHDShellPort` | Port for the interactive SSH shell. |
+| `MeshGossipPort` | UDP/TCP port for the gossip (memberlist) discovery engine. |
 
-### Network & Pivoting
+### Mesh Network (P2P)
 | Key | Description |
 | :--- | :--- |
-| `ProxyChainBroadcastPort` | UDP port for proxy chain discovery broadcasts. |
-| `ProxyChainBroadcastIntervalMin` | Minimum broadcast interval (0 to disable). |
-| `ProxyChainBroadcastIntervalMax` | Maximum broadcast interval (0 to disable). |
+| `IsP2PEnabled` | Boolean to enable the P2P mesh stack. |
+| `IsDirectC2Enabled` | Boolean to enable Gateway mode (P2P + direct C2 access + preflight). |
+| `InitialPeers` | List of initial gossip bootstrap peers (e.g., `["1.2.3.4:7946"]`). |
 | `EnableNCSI` | Boolean to enable NCSI connectivity checking. |
 | `Bring2CCReverseProxyPort` | Port used for the Bring2CC reverse proxy. |
 

@@ -106,6 +106,8 @@ generate --type linux_executable --arch amd64 \
 
 - `--indicator`：agent 在连 C2 前轮询的 URL。
 - `--indicator-wait-min/--indicator-wait-max`：随机回退区间；**wait-max 必须 > 0**，否则条件 C2 不生效。
+- **P2P Mesh**：使用 `--p2p` 启用 mesh 栈，用于对等节点发现和中继。
+- **网关模式 (Gateway Mode)**：使用 `--direct-c2` 同时启用 P2P、直接 C2 访问和预检。
 - 可按需叠加 `--proxy`、`--cdn`、`--kcp` 等；更多见 `generate -h`。
 
 生成的 agent 二进制保存在 `~/.emp3r0r`（默认工作区）。
@@ -265,9 +267,13 @@ emp3r0r agent 可以通过上游代理（包括 HTTP 或 SOCKS 代理）连接�
 - **独立模式**：使用 `emp3r0r-preflight` 托管一个总是允许连接的条件 C2 服务器（用于测试）。
 - **集成模式**：C2 服务器原生处理这些请求。
 
-### 自动代理 (Auto Proxy)
+### P2P Mesh 网络
 
-Agent 可以使用 UDP 广播进行通信并形成代理链。这允许没有直接互联网访问的 agent 通过其他已连接的 agent 路由流量。
+Agent 可以形成安全、去中心化的 mesh 网络，使用 gossip 协议 (memberlist) 进行节点发现，并使用 KCP 进行传输。这允许“隐身节点 (Silent Nodes)”（没有直接互联网访问的 agent）通过“网关 (Gateway)”agent（具有直接 C2 访问权限的 agent）路由流量。
+
+- **发现 (Discovery)**：使用基于 hashicorp/memberlist 的 gossip。
+- **中继 (Relay)**：agent 之间互为中继，形成具有弹性的网络。
+- **安全性 (Security)**：Gossip 经过 AES 加密，且中继需要 C2 签名的 AgentToken。
 
 ### 基于 HTTPS 的 DNS (DoH)
 

@@ -73,13 +73,14 @@ emp3r0r 允许用户自定义传输路径和基础设施详情，以便更好地
 | `KCPClientPort` | KCP 客户端端口。 |
 | `UseKCP` | 是否在 Shadowsocks 传输中启用 KCP。 |
 | `SSHDShellPort` | 交互式 SSH shell 端口。 |
+| `MeshGossipPort` | 用于 gossip (memberlist) 发现引擎的 UDP/TCP 端口。 |
 
-### 网络与跳板 (Network & Pivoting)
+### Mesh 网络 (P2P)
 | 键 | 描述 |
 | :--- | :--- |
-| `ProxyChainBroadcastPort` | 用于代理链发现广播的 UDP 端口。 |
-| `ProxyChainBroadcastIntervalMin` | 最小广播间隔 (0 为禁用)。 |
-| `ProxyChainBroadcastIntervalMax` | 最大广播间隔 (0 为禁用)。 |
+| `IsP2PEnabled` | 是否启用 P2P mesh 栈。 |
+| `IsDirectC2Enabled` | 是否启用网关模式 (P2P + 直接 C2 访问 + 预检)。 |
+| `InitialPeers` | 初始 gossip 引导节点列表 (例如 `["1.2.3.4:7946"]`)。 |
 | `EnableNCSI` | 是否启用 NCSI 连接检查。 |
 | `Bring2CCReverseProxyPort` | 用于 Bring2CC 反向代理的端口。 |
 

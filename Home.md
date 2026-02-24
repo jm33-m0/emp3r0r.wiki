@@ -21,5 +21,5 @@ emp3r0r is a post-exploitation framework for Linux systems.
     -   **Module Stomping**: Configurable library stomping for in-memory module execution.
     -   **XOR Obfuscation**: Periodic payload rotation to obfuscate the stager while idle.
 -   **Modules**: Extensible module system supporting scripts, native binaries, and **Linux/Windows BOFs**.
--   **Pivoting**: Built-in proxy and port forwarding with **customizable transport paths** and traffic shaping.
+-   **Pivoting**: Built-in proxy and port forwarding with **P2P mesh network**, customizable transport paths, and traffic shaping.
 
