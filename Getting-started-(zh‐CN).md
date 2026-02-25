@@ -271,9 +271,10 @@ emp3r0r agent 可以通过上游代理（包括 HTTP 或 SOCKS 代理）连接�
 
 Agent 可以形成安全、去中心化的 mesh 网络，使用 gossip 协议 (memberlist) 进行节点发现，并使用 KCP 进行传输。这允许“隐身节点 (Silent Nodes)”（没有直接互联网访问的 agent）通过“网关 (Gateway)”agent（具有直接 C2 访问权限的 agent）路由流量。
 
-- **发现 (Discovery)**：使用基于 hashicorp/memberlist 的 gossip。
+- **发现 (Discovery)**：使用基于 hashicorp/memberlist 的 gossip（AES 加密）。
+- **传输 (Transport)**：通过传输注册表插件化（`P2PTransport` 配置键）。默认：`mtls`（伪装 mTLS 1.3）。也支持：`kcp`（可靠 UDP）。
 - **中继 (Relay)**：agent 之间互为中继，形成具有弹性的网络。
-- **安全性 (Security)**：Gossip 经过 AES 加密，且中继需要 C2 签名的 AgentToken。
+- **安全性 (Security)**：中继需要 C2 签名的 `AgentToken`；内层始终使用 AES-GCM 端到端加密。
 
 ### 基于 HTTPS 的 DNS (DoH)
 

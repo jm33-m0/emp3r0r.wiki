@@ -81,8 +81,14 @@ emp3r0r 允许用户自定义传输路径和基础设施详情，以便更好地
 | `IsP2PEnabled` | 是否启用 P2P mesh 栈。 |
 | `IsDirectC2Enabled` | 是否启用网关模式 (P2P + 直接 C2 访问 + 预检)。 |
 | `InitialPeers` | 初始 gossip 引导节点列表 (例如 `["1.2.3.4:7946"]`)。 |
+| `P2PTransport` | Mesh 跳转传输名称，由传输注册表在运行时解析。默认：`mtls`（伪装 mTLS）。也支持：`kcp`。 |
+| `CamouflageCertOrg` | 嵌入临时 mTLS 证书的组织名称（仅 mtls 传输）。 |
+| `CamouflageCertCN` | 嵌入临时 mTLS 证书的 CN（仅 mtls 传输）。 |
 | `EnableNCSI` | 是否启用 NCSI 连接检查。 |
 | `Bring2CCReverseProxyPort` | 用于 Bring2CC 反向代理的端口。 |
+
+> [!NOTE]
+> Mesh 跳转传输是**插件化**的。可通过在 `init()` 函数中调用 `transport.RegisterTransport()` 注册新传输，无需修改任何 mesh 逻辑。运行时用 `transport.AllTransportNames()` 列出所有已注册传输。
 
 ### 身份验证与标识 (Authentication & Identity)
 | 键 | 描述 |

@@ -266,11 +266,12 @@ Conditional C2 (Hybrid Mode) transforms the agent's communication behavior from 
 
 ### P2P Mesh Network
 
-Agents can form a secure, decentralized mesh network using a gossip protocol (memberlist) for peer discovery and KCP for transport. This allows "Silent Nodes" (agents without direct internet access) to route traffic through "Gateway" agents (agents with direct C2 access).
+Agents can form a secure, decentralized mesh network using a gossip protocol (memberlist) for peer discovery. This allows "Silent Nodes" (agents without direct internet access) to route traffic through "Gateway" agents (agents with direct C2 access).
 
-- **Discovery**: Uses hashicorp/memberlist-based gossip.
+- **Discovery**: Uses hashicorp/memberlist-based gossip (AES-encrypted).
+- **Transport**: Pluggable via the transport registry (`P2PTransport` config key). Default: `mtls` — camouflage mTLS 1.3 using ephemeral, malleable certificates. Also available: `kcp` (reliable UDP).
 - **Relay**: Agents act as relays for each other, forming a resilient network.
-- **Security**: Gossip is AES-encrypted, and relaying requires a C2-signed AgentToken.
+- **Security**: Relaying requires a C2-signed `AgentToken`; the inner layer is always AES-GCM end-to-end encrypted.
 
 ### DNS over HTTPS (DoH)
 

@@ -81,8 +81,14 @@ Below is a reference of configuration keys used by the emp3r0r agent. These are 
 | `IsP2PEnabled` | Boolean to enable the P2P mesh stack. |
 | `IsDirectC2Enabled` | Boolean to enable Gateway mode (P2P + direct C2 access + preflight). |
 | `InitialPeers` | List of initial gossip bootstrap peers (e.g., `["1.2.3.4:7946"]`). |
+| `P2PTransport` | Mesh hop transport name. Resolved at runtime from the transport registry. Default: `mtls` (camouflage mTLS). Also available: `kcp`. |
+| `CamouflageCertOrg` | Org name embedded in the ephemeral mTLS certificate (mtls transport only). |
+| `CamouflageCertCN` | CN embedded in the ephemeral mTLS certificate (mtls transport only). |
 | `EnableNCSI` | Boolean to enable NCSI connectivity checking. |
 | `Bring2CCReverseProxyPort` | Port used for the Bring2CC reverse proxy. |
+
+> [!NOTE]
+> The mesh hop transport is **pluggable**. New transports can be registered via `transport.RegisterTransport()` in an `init()` function without changing any agent mesh logic. Use `transport.AllTransportNames()` to list registered transports at runtime.
 
 ### Authentication & Identity
 | Key | Description |
