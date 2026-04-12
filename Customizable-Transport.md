@@ -80,7 +80,6 @@ Below is a reference of configuration keys used by the emp3r0r agent. These are 
 | `KCPServerPort`             | Server port for KCP.                                       |
 | `KCPClientPort`             | Client port for KCP.                                       |
 | `UseKCP`                    | Boolean to enable KCP for Shadowsocks transport.           |
-| `SSHDShellPort`             | Port for the interactive SSH shell.                        |
 | `MeshGossipPort`            | UDP/TCP port for the gossip (memberlist) discovery engine. |
 
 ### Mesh Network (P2P)

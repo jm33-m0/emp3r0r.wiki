@@ -80,7 +80,6 @@ emp3r0r 允许用户自定义传输路径和基础设施详情，以便更好地
 | `KCPServerPort`             | KCP 服务端口。                                     |
 | `KCPClientPort`             | KCP 客户端端口。                                   |
 | `UseKCP`                    | 是否在 Shadowsocks 传输中启用 KCP。                |
-| `SSHDShellPort`             | 交互式 SSH shell 端口。                            |
 | `MeshGossipPort`            | 用于 gossip (memberlist) 发现引擎的 UDP/TCP 端口。 |
 
 ### Mesh 网络 (P2P)

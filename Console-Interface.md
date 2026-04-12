@@ -34,19 +34,18 @@ Once a module is selected with `use`:
 
 These commands operate on the **selected agent's** file system.
 
-| Command                            | Description                                                             |
-| :--------------------------------- | :---------------------------------------------------------------------- |
-| `ls [dir]`                         | List directory contents.                                                |
-| `cd <dir>`                         | Change working directory.                                               |
-| `pwd`                              | Print working directory.                                                |
-| `cat <file>`                       | Display file contents.                                                  |
-| `rm <file>`                        | Remove a file or directory.                                             |
-| `mkdir <dir>`                      | Create a directory.                                                     |
-| `cp <src> <dst>`                   | Copy a file on the remote system.                                       |
-| `mv <src> <dst>`                   | Move/rename a file on the remote system.                                |
-| `get --path <remote_path>`         | Download a file from the agent to the C2 server.                        |
-| `put --src <local> --dst <remote>` | Upload a file from the C2 server to the agent.                          |
-| `file_manager`                     | Open a local SFTP file manager (e.g., Nautilus) connected to the agent. |
+| Command                            | Description                                      |
+| :--------------------------------- | :----------------------------------------------- |
+| `ls [dir]`                         | List directory contents.                         |
+| `cd <dir>`                         | Change working directory.                        |
+| `pwd`                              | Print working directory.                         |
+| `cat <file>`                       | Display file contents.                           |
+| `rm <file>`                        | Remove a file or directory.                      |
+| `mkdir <dir>`                      | Create a directory.                              |
+| `cp <src> <dst>`                   | Copy a file on the remote system.                |
+| `mv <src> <dst>`                   | Move/rename a file on the remote system.         |
+| `get --path <remote_path>`         | Download a file from the agent to the C2 server. |
+| `put --src <local> --dst <remote>` | Upload a file from the C2 server to the agent.   |
 
 ## Network Commands
 
