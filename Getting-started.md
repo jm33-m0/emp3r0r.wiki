@@ -13,6 +13,7 @@ It supports a variety of transport mechanisms for secure communication.
 
 > [!TIP]
 > **Explore More**:
+>
 > - [Customizable Transport](Customizable-Transport): Detail your C2 paths and traffic shaping.
 > - [Modules](Modules): Learn about the extensible module system and Linux BOF support.
 > - [Linux Stager](Linux-Stager): Detailed guide on standard and shellcode stagers.
@@ -30,7 +31,7 @@ It supports a variety of transport mechanisms for secure communication.
 This script automatically downloads the source code, installs dependencies (including Go and Zig), builds and installs emp3r0r.
 
 ```bash
-curl -sL https://raw.githubusercontent.com/jm33-m0/emp3r0r/master/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/jm33-m0/emp3r0r/refs/heads/v4/install.sh | bash
 ```
 
 ### Option 2: Build from Source
@@ -47,7 +48,6 @@ cd emp3r0r/core
 ./build.sh --install
 ```
 
-
 ### Custom Installation
 
 By default, emp3r0r installs to `/usr/local/bin` and `/usr/local/lib/emp3r0r`.
@@ -63,7 +63,6 @@ export PREFIX=/custom/path
 
 Ensure `tmux` is installed to view the terminal UI. On the first run, a server certificate is generated,
 requiring input for the C2 server's name.
-
 
 ---
 
@@ -90,21 +89,28 @@ The server output will provide a connection command. Copy it and run it in a sep
 Replace `<C2_PUBLIC_IP>` with your server's IP if necessary:
 
 ```bash
-emp3r0r client --c2-port 12345 --server-wg-key 'key...' --c2-host your.domain.com
+emp3r0r client --c2-port 12345 \
+    --server-wg-key 'server_wg_pubkey...' \
+    --server-wg-ip '10.10.0.1' \
+    --operator-wg-ip '10.10.0.2' \
+    --operator-wg-key 'operator_wg_private_key...' \
+    --c2-host <C2_PUBLIC_IP>
 ```
 
-### Generate Agent Executables (enable Conditional C2)
+### Generate Agent Executables
 
-Use `generate` from the console and set an indicator URL plus non-zero wait windows so agents only talk when the indicator is live.
+Use `generate` from the console to build payloads with explicit transport and mesh options.
 
 ```bash
 # From the emp3r0r console
 generate --type linux_executable --arch amd64
 ```
 
-- **Conditional C2**: Configure `PreflightURL` in `emp3r0r.json` to enable Hybrid Mode (Beaconing/Stream).
+- **Conditional C2**: Configure `PreflightURL`, `PreflightIntervalMin`, and `PreflightIntervalMax` in `emp3r0r.json`.
 - **P2P Mesh**: Use `--p2p` to enable the mesh stack for peer discovery and relay.
-- **Gateway Mode**: Use `--direct-c2` to enable P2P, direct C2 access, and preflight check simultaneously.
+- **Gateway Mode**: Use `--p2p --direct-c2`.
+- **Silent Node Mode**: Use `--p2p --peers <gateway_ip:gossip_port>` (requires at least one bootstrap peer).
+- **Mesh Transport**: Use `--p2p-transport mtls` (default) or `--p2p-transport kcp`.
 - Combine with `--proxy`, `--cdn`, or `--kcp` as needed. See `generate -h` for all flags.
 
 The agent binary is saved under `~/.emp3r0r` (workspace default).
@@ -217,21 +223,32 @@ location /emp3r0r {
 
 #### Generating Agent for CDN
 
-When generating the agent, use your domain as the C2 server address. For example, if you are using Cloudflare:
+When generating the agent, keep `--cc` as the real C2 address and use `--cdn` for the websocket CDN path:
 
 ```bash
-generate --cc wss://yourcdn.com/emp3r0r
+generate --cc your.domain.com --cdn wss://yourcdn.com/emp3r0r
 ```
 
-#### Running the C2 Server with CDN Support
+#### Running the C2 Server with CDN Support (websocket wrapper only)
 
 On your C2 server, enable CDN support using the following command:
 
 ```bash
-emp3r0r -cdn2proxy 9000
+emp3r0r --cdn2proxy 9000
 ```
 
 Here, `9000` is the websocket server's listening port.
+
+### CDN via plain_http (No websocket bridge)
+
+You can also use CDN/reverse-proxy directly with the HTTP/1.1 wrapper:
+
+```bash
+generate --type linux_executable --arch amd64 --cc your.domain.com \
+    --c2-channel-mode plain_http
+```
+
+In this mode, `--cdn2proxy` is not required.
 
 ### Upstream Proxy
 
@@ -249,15 +266,17 @@ emp3r0r agents can connect to the C2 server through upstream proxies, including 
 Conditional C2 (Hybrid Mode) transforms the agent's communication behavior from a persistent connection (Stream Mode) to a specialized beaconing pattern. Instead of maintaining a noisy, constant connection to the C2 server, the agent periodically checks a "Preflight" URL (e.g., a specific resource on a CDN or a compromised site) to see if it should "wake up".
 
 **Why use it**:
+
 1.  **Stealth**: Drastically reduces network noise. An idle agent only makes infrequent, innocent-looking HTTP requests (Preflight Checks).
 2.  **Safety**: Even if the C2 server is offline or blocked, the agent remains dormant and safe, only attempting to connect when the condition is met.
 3.  **Hybrid Efficiency**: When an operator is active and needs to work, the agent switches to **Stream Mode** (HTTP2 persistent connection) for real-time responsiveness. When the operator disconnects, the agent automatically reverts to the stealthy beaconing mode.
 
 **How it works**:
+
 1.  **Beaconing**: The agent sends a `PreflightRequest` to the configured `PreflightURL` at random intervals (defined by `PreflightIntervalMin` and `PreflightIntervalMax`).
 2.  **Validation**:
-    *   **Standalone Mode**: If using `emp3r0r-preflight` tool, it always returns "Allow".
-    *   **Integrated Mode**: The C2 server checks if **any operator is currently connected**. If yes, it returns success.
+    - **Standalone Mode**: If using `emp3r0r-preflight` tool, it always returns "Allow".
+    - **Integrated Mode**: The C2 server checks if **any operator is currently connected**. If yes, it returns success.
 3.  **Activation**: On success, the agent establishes the full C2 tunnel. On failure/timeout (no operator), it goes back to sleep.
 
 - **Configuration**: Set `PreflightURL`, `PreflightIntervalMin`, and `PreflightIntervalMax` in `emp3r0r.json`.
@@ -269,15 +288,13 @@ Conditional C2 (Hybrid Mode) transforms the agent's communication behavior from 
 Agents can form a secure, decentralized mesh network using a gossip protocol (memberlist) for peer discovery. This allows "Silent Nodes" (agents without direct internet access) to route traffic through "Gateway" agents (agents with direct C2 access).
 
 - **Discovery**: Uses hashicorp/memberlist-based gossip (AES-encrypted).
-- **Transport**: Pluggable via the transport registry (`P2PTransport` config key). Default: `mtls` — camouflage mTLS 1.3 using ephemeral, malleable certificates. Also available: `kcp` (reliable UDP).
+- **Transport**: Pluggable via the transport registry (`P2PTransport` config key). Default: `mtls` — camouflage TLS 1.3 appearance with inner AES-GCM protection. Also available: `kcp` (reliable UDP).
 - **Relay**: Agents act as relays for each other, forming a resilient network.
 - **Security**: Relaying requires a C2-signed `AgentToken`; the inner layer is always AES-GCM end-to-end encrypted.
 
 ### DNS over HTTPS (DoH)
 
 Agents can use DNS over HTTPS to securely resolve domain names for C2 connections.
-
-
 
 ## Advanced Features
 
@@ -317,5 +334,6 @@ Start a TOR proxy on the target system, and then run the agent:
 Use your domain name as the C2 server and specify the CDN proxy when generating the agent:
 
 ```bash
-generate --cc wss://yourcdn.com/emp3r0r
+generate --cc your.domain.com --cdn wss://yourcdn.com/emp3r0r
+
 ```

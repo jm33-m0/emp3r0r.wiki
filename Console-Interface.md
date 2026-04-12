@@ -50,11 +50,9 @@ These commands operate on the **selected agent's** file system.
 
 ## Network Commands
 
-| Command                     | Description                                      |
-| :-------------------------- | :----------------------------------------------- |
-| `net_helper`                | Show network interfaces and routes on the agent. |
-| `ls_port_fwds`              | List active port forwarding sessions.            |
-| `delete_port_fwd --id <id>` | Stop a port forwarding session.                  |
+| Command      | Description                                      |
+| :----------- | :----------------------------------------------- |
+| `net_helper` | Show network interfaces and routes on the agent. |
 
 ## System Commands
 

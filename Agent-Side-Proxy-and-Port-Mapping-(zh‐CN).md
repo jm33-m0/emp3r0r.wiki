@@ -1,41 +1,18 @@
-# Socks5 代理服务器
+# Agent 端代理与端口映射
 
-## 工作原理
+## v4 状态
 
-您可以在 Agent 端启动一个 SOCKS5 代理服务器，并随机生成用户名和密码，然后将其端口映射回控制中心（CC）。假设您的控制中心可以通过 IP 地址 `1.2.3.4` 访问，那么生成的代理配置 URL 将会是：
+端口映射 / 端口转发相关工作流在 v4 中已移除。
 
-`socks5://用户名:密码@1.2.3.4:端口`
+这包括历史上通过模块或命令把 agent 侧端口映射回 C2 侧的流程。
 
-您可以使用该代理来访问 Agent 端的网络资源。
+## 建议替代方案
 
-## 如何使用
+- 对隔离网段可达性，使用 P2P mesh 路由（`--p2p`，可选 `--direct-c2`）。
+- 当目标无法直连 C2 时，使用 `bring2cc` 反向隧道工作流。
+- 横向移动与内网投递，使用 `listener` + stager。
 
-1. 输入 `use run_proxy`。
-2. 设置您想要的端口（例如 `8080`）。
-3. (可选) 将 `status` 设置为 `on` 以启动代理（或 `off` 以停止）。
-4. 输入 `run`。
-5. 代理服务器需要认证。用户名是 `ShadowsocksLocalSocksPort`，密码是您在 `emp3r0r.json` 配置文件（或 `RuntimeConfig`）中定义的 `Password`。
-6. 现在，您可以使用如下格式的代理：`socks5://用户名:密码@1.2.3.4:8080`。
+## 传输说明
 
-如果启用了 DoH（DNS over HTTPS），则 Agent 端的 SOCKS5 服务器会使用 DoH 来解析域名。
-
----
-
-## TCP/UDP 端口转发/映射
-
-### 将 Agent 端口映射到 C2 端
-
-要将 Agent 端的端口映射到 C2 端：
-
-1. 输入 `use port_fwd`。
-2. 将协议设置为 `tcp` 或 `udp`（注意：`udp` 目前不支持反向端口映射）。
-3. 设置目标地址，格式为 `ip:port`。
-4. 指定 emp3r0r 在本地监听的端口。
-5. (可选) 设置 `bind_addr` 以绑定到特定接口（默认为 `127.0.0.1`）。
-
-### 将 C2 端端口映射到 Agent 端
-
-如果要将端口映射的方向反转（从 C2 到 Agent）：
-
-1. 输入 `set switch reverse` 更改方向。
-2. 配置其他必要选项。
+如果需要 CDN 前置但不走 websocket 桥接，请使用 `--c2-channel-mode plain_http`。
+`plain_http` 基于 HTTP/1.1，可被 CDN/反向代理直接转发，不需要 `--cdn2proxy`。
