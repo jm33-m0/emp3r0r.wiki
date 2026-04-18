@@ -21,6 +21,6 @@ This wiki tracks the **v4** runtime and command behavior.
   - **Shared Memory Execution**: Stager-managed agent execution with process resumption.
   - **Module Stomping**: Configurable library stomping for in-memory module execution.
   - **XOR Obfuscation**: Periodic payload rotation to obfuscate the stager while idle.
-- **Modules**: Extensible module system supporting scripts, native binaries, and **Linux/Windows BOFs**.
+- **Modules**: Extensible module system exposed as literal root commands (`<module_name> --flags`) with Cobra completion.
 - **Zero-trust C2 Core**: Strict TOFU identity pinning, fail-closed route validation, replay protection, and single-session admission.
 - **Pivoting**: **P2P mesh networking** (pluggable hop transport: default `mtls`, optional `kcp`) plus reverse-tunnel workflows for isolated networks.

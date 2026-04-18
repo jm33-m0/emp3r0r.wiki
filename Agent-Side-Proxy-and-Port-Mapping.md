@@ -1,10 +1,8 @@
-# Agent-Side Proxy and Port Mapping
+# Agent-Side Proxy (Legacy Note)
 
 ## v4 Status
 
-Port mapping / port forwarding workflows have been removed in v4.
-
-This includes historical module- and command-level flows for mapping agent ports back to the C2 side.
+Legacy proxy tunnel workflows from earlier versions are no longer available in v4.
 
 ## What to use instead
 
