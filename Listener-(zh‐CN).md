@@ -20,6 +20,7 @@ emp3r0r 框架提供多种协议的监听器，用于提供 payload 服务：
 - **Stager**：使用 [Linux Stager](<Linux-Stager-(zh‐CN)>) 下载并执行 payload。
   - stager 源代码位于 [`core/modules/stager/stager.c`](https://github.com/jm33-m0/emp3r0r/blob/master/core/modules/stager/stager.c)。
   - 在 Makefile 中使用 `LISTENER_TYPE` 设置为 HTTP、TCP 或 UDP 来构建对应的 stager。
+  - 对于 `shellcode_stager`，监听器可以提供组合 blob：`loader.bin`（Stage 1）+ 加密压缩后的 payload（Stage 2）。
 
 ### 横向移动中的 Payload 投递（Agent 端）
 
@@ -40,6 +41,9 @@ emp3r0r 框架提供多种协议的监听器，用于提供 payload 服务：
 # HTTP 监听器（默认）
 emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type http
 
+# 带 Stage 1 预置的 HTTP 监听器（shellcode_stager）
+emp3r0r-listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type http
+
 # TCP 监听器
 emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type tcp
 
@@ -54,6 +58,8 @@ cd core/cmd/listener
 go build -o listener
 ./listener --stager /path/to/agent --port 8080 --key my_secret_key --type http
 ```
+
+对于 shellcode 多阶段投递，可设置 `EMP3R0R_STAGE1_LOADER=/path/to/loader.bin`（或在独立监听器中使用 `--loader`），使监听器下发 `loader.bin + 加密/压缩 payload` 的组合数据。
 
 > **注意**：独立监听器是初始访问的首选，因为它可以保持您的 C2 基础设施隐藏且临时性部署。
 

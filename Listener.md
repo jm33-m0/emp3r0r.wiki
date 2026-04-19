@@ -20,6 +20,7 @@ The emp3r0r framework provides listeners for serving payloads over multiple prot
 - **Stager**: Use the [Linux Stager](Linux-Stager) to download and execute the payload.
   - The stager source code is located in [`core/modules/stager/stager.c`](https://github.com/jm33-m0/emp3r0r/blob/master/core/modules/stager/stager.c).
   - Build the stager with `LISTENER_TYPE` set to HTTP, TCP, or UDP in the Makefile.
+  - For `shellcode_stager`, the listener can serve a staged blob: `loader.bin` (Stage 1) + encrypted/compressed payload (Stage 2).
 
 ### Payload Delivery During Lateral Movement (Agent-Side)
 
@@ -40,6 +41,9 @@ If you installed emp3r0r using `build.sh --install`, the listener is available a
 # HTTP listener (default)
 emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type http
 
+# HTTP listener with explicit Stage 1 loader prepend (shellcode_stager)
+emp3r0r-listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type http
+
 # TCP listener
 emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type tcp
 
@@ -54,6 +58,8 @@ cd core/cmd/listener
 go build -o listener
 ./listener --stager /path/to/agent --port 8080 --key my_secret_key --type http
 ```
+
+For shellcode multi-stage delivery, set `EMP3R0R_STAGE1_LOADER=/path/to/loader.bin` (or use `--loader` in standalone listener) so the served blob is `loader.bin + encrypted/compressed payload`.
 
 > **Note**: The standalone listener is preferred for initial access as it keeps your C2 infrastructure hidden and ephemeral.
 
