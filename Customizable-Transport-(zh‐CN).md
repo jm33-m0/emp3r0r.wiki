@@ -74,7 +74,7 @@ emp3r0r 允许用户自定义传输路径和基础设施详情，以便更好地
 | `AgentSocksServerPort`      | agent 端 SOCKS5 代理服务器端口。                   |
 | `AgentSocksTimeout`         | agent 端 SOCKS5 服务器超时 (0 为禁用)。            |
 | `StagerHTTPListenerPort`    | stager HTTP 服务器端口。                           |
-| `Password`                  | Shadowsocks、SOCKS5 和 SSH 服务器的密码。          |
+| `Password`                  | SSH/KCP 代理密码 (由于架构更新不再主要使用 Shadowsocks)。          |
 | `ShadowsocksLocalSocksPort` | Shadowsocks 的 SOCKS5 端口。                       |
 | `ShadowsocksServerPort`     | Shadowsocks 代理的服务端口。                       |
 | `KCPServerPort`             | KCP 服务端口。                                     |

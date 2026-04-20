@@ -7,7 +7,7 @@ It supports a variety of transport mechanisms for secure communication.
 
 **Key Features**:
 
-- Secure Transport: HTTP2 via TLS, Shadowsocks (TCP/UDP), TOR, CDN via Websocket.
+- Secure Transport: HTTP2 via TLS (`h2conn`), standard HTTP/1.1 (`plain_http`) for CDNs, KCP, and TOR.
 - Cross-Platform: Supports Linux on all CPU architectures, Windows (386/amd64).
 - Flexible Configuration: Customizable installation paths, agent generation, and communication methods.
 
@@ -106,7 +106,7 @@ Use `generate` from the console to build payloads with explicit transport and me
 generate --type linux_executable --arch amd64
 ```
 
-- **Conditional C2**: Configure `PreflightURL`, `PreflightIntervalMin`, and `PreflightIntervalMax` in `emp3r0r.json`.
+- **Conditional C2**: Configure `PreflightURL`, `PreflightIntervalMin`, and `PreflightIntervalMax` in the generated runtime configuration.
 - **P2P Mesh**: Use `--p2p` to enable the mesh stack for peer discovery and relay.
 - **Gateway Mode**: Use `--p2p --direct-c2`.
 - **Silent Node Mode**: Use `--p2p --peers <gateway_ip:gossip_port>` (requires at least one bootstrap peer).
@@ -223,7 +223,7 @@ location /emp3r0r {
 When generating the agent, keep `--cc` as the real C2 address and use `--cdn` for the websocket CDN path:
 
 ```bash
-generate --cc your.domain.com --cdn wss://yourcdn.com/emp3r0r
+generate --type linux_executable --arch amd64 --cc your.domain.com --c2-channel-mode plain_http
 ```
 
 #### Running the C2 Server with CDN Support (websocket wrapper only)
@@ -231,7 +231,7 @@ generate --cc your.domain.com --cdn wss://yourcdn.com/emp3r0r
 On your C2 server, enable CDN support using the following command:
 
 ```bash
-emp3r0r --cdn2proxy 9000
+emp3r0r --cdn2proxy (Deprecated in v4, use plain_http mode directly)
 ```
 
 Here, `9000` is the websocket server's listening port.
@@ -276,7 +276,7 @@ Conditional C2 (Hybrid Mode) transforms the agent's communication behavior from 
     - **Integrated Mode**: The C2 server checks if **any operator is currently connected**. If yes, it returns success.
 3.  **Activation**: On success, the agent establishes the full C2 tunnel. On failure/timeout (no operator), it goes back to sleep.
 
-- **Configuration**: Set `PreflightURL`, `PreflightIntervalMin`, and `PreflightIntervalMax` in `emp3r0r.json`.
+- **Configuration**: Set `PreflightURL`, `PreflightIntervalMin`, and `PreflightIntervalMax` in the generated runtime configuration.
 - **Standalone Mode**: Use `emp3r0r-preflight` to host a Conditional C2 server that always allows connections (for testing).
 - **Integrated Mode**: The C2 server handles these requests natively.
 
@@ -295,7 +295,7 @@ Agents can use DNS over HTTPS to securely resolve domain names for C2 connection
 
 ## Advanced Features
 
-### Bring Agents to C2
+### Bring2CC: Reverse Tunneling for Isolated Targets (SSH + KCP)
 
 This feature allows one connected agent to proxy another agent (which cannot directly connect to C2) by acting as an intermediary.
 
@@ -331,6 +331,6 @@ Start a TOR proxy on the target system, and then run the agent:
 Use your domain name as the C2 server and specify the CDN proxy when generating the agent:
 
 ```bash
-generate --cc your.domain.com --cdn wss://yourcdn.com/emp3r0r
+generate --type linux_executable --arch amd64 --cc your.domain.com --c2-channel-mode plain_http
 
 ```

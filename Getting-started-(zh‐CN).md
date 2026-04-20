@@ -7,7 +7,7 @@
 
 **主要特点**：
 
-- 安全传输：基于 TLS 的 HTTP2、Shadowsocks (TCP/UDP)、TOR、基于 Websocket 的 CDN。
+- 安全传输：基于 TLS 的 HTTP2、plain_http (CDNs)、TOR、基于 Websocket 的 CDN。
 - 跨平台：支持所有 CPU 架构的 Linux，Windows (386/amd64)。
 - 灵活配置：可自定义安装路径、agent 生成和通信方式。
 
@@ -106,7 +106,7 @@ generate --type linux_executable --arch amd64
 ```
 
 - **P2P Mesh**：使用 `--p2p` 启用 mesh 栈，用于对等节点发现和中继。
-- **条件 C2**：在 `emp3r0r.json` 中配置 `PreflightURL`、`PreflightIntervalMin`、`PreflightIntervalMax`。
+- **条件 C2**：在 `build config` 中配置 `PreflightURL`、`PreflightIntervalMin`、`PreflightIntervalMax`。
 - **网关模式 (Gateway Mode)**：使用 `--p2p --direct-c2`。
 - **静默节点模式 (Silent Node)**：使用 `--p2p --peers <gateway_ip:gossip_port>`（至少一个引导节点）。
 - **Mesh 传输**：使用 `--p2p-transport mtls`（默认）或 `--p2p-transport kcp`。
@@ -222,7 +222,7 @@ location /emp3r0r {
 生成 agent 时，使用您的域名作为 C2 服务器地址。例如，如果您使用的是 Cloudflare：
 
 ```bash
-generate --cc your.domain.com --cdn wss://yourcdn.com/emp3r0r
+generate --type linux_executable --arch amd64 --cc your.domain.com --c2-channel-mode plain_http
 ```
 
 #### 运行带有 CDN 支持的 C2 服务器（仅 websocket 包装）
@@ -230,7 +230,7 @@ generate --cc your.domain.com --cdn wss://yourcdn.com/emp3r0r
 在您的 C2 服务器上，使用以下命令启用 CDN 支持：
 
 ```bash
-emp3r0r --cdn2proxy 9000
+emp3r0r --cdn2proxy (Deprecated in v4, use plain_http mode directly)
 ```
 
 这里，`9000` 是 websocket 服务器的监听端口。
@@ -275,7 +275,7 @@ emp3r0r agent 可以通过上游代理（包括 HTTP 或 SOCKS 代理）连接�
     - **集成模式**：C2 服务器检查**当前是否有任何操作员连接**。如果有，则返回成功。
 3.  **激活**：成功后，agent 建立完整的 C2 隧道。失败/超时（无操作员）则重新进入休眠。
 
-- **配置**：在 `emp3r0r.json` 中设置 `PreflightURL`、`PreflightIntervalMin` 和 `PreflightIntervalMax`。
+- **配置**：在 `build config` 中设置 `PreflightURL`、`PreflightIntervalMin` 和 `PreflightIntervalMax`。
 - **独立模式**：使用 `emp3r0r-preflight` 托管一个总是允许连接的条件 C2 服务器（用于测试）。
 - **集成模式**：C2 服务器原生处理这些请求。
 
@@ -294,7 +294,7 @@ Agent 可以使用基于 HTTPS 的 DNS 来安全地解析 C2 连接的域名。
 
 ## 高级特性
 
-### 将 Agent 带往 C2 (Bring Agents to C2)
+### 将 Agent 带往 C2 (Bring2CC: Reverse Tunneling for Isolated Targets (SSH + KCP))
 
 此特性允许一个已连接的 agent 通过充当中介来代理另一个无法直接连接到 C2 的 agent。
 
@@ -330,5 +330,5 @@ set target 192.168.1.10
 使用您的域名作为 C2 服务器，并在生成 agent 时指定 CDN 代理：
 
 ```bash
-generate --cc your.domain.com --cdn wss://yourcdn.com/emp3r0r
+generate --type linux_executable --arch amd64 --cc your.domain.com --c2-channel-mode plain_http
 ```

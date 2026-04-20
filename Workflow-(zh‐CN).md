@@ -43,7 +43,7 @@ generate --type linux_executable --arch amd64 --cc your.domain.com
 - `--p2p-transport`: Mesh hop 传输（默认 `mtls`，或 `kcp`）。
 - 其他：`--proxy`、`--cdn`、`--kcp` 按需组合。
 
-条件 C2 通过 `emp3r0r.json` 控制（`PreflightURL`、`PreflightIntervalMin`、`PreflightIntervalMax`）。
+条件 C2 通过 `build config` 控制（`PreflightURL`、`PreflightIntervalMin`、`PreflightIntervalMax`）。
 
 生成的 agent 保存在 `~/.emp3r0r` 工作目录。
 

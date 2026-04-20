@@ -47,7 +47,7 @@ The stager is configured via the `stager` module in the emp3r0r console.
     ```bash
     generate --type linux_executable --arch amd64 --cc your.domain.com
     ```
-    Optional: enable Conditional C2 in `emp3r0r.json` with `PreflightURL`, `PreflightIntervalMin`, and `PreflightIntervalMax`.
+    Optional: enable Conditional C2 in the generated runtime configuration with `PreflightURL`, `PreflightIntervalMin`, and `PreflightIntervalMax`.
 3.  **Deploy**: Upload `stager.so` (preferred) or `stager` to the target.
 4.  **Execute**:
     - **Shared Object (`.so`)**:
@@ -74,9 +74,11 @@ The `shellcode_stager` module is an advanced multi-stage stager that loads the a
 
 ### Features
 
-- **True Multi-Stage Design**:
+- **3-Stage Architecture**: Refactored into a streamlined 3-stage process (stage0, stage1, stage2), drastically reducing the initial shellcode size for improved stealth and delivery success rates.
   - **Stage 0 (`stager.bin`)**: micro downloader (network + memory syscalls only).
   - **Stage 1 (`loader.bin`)**: reflective loader (AES + DEFLATE + ELF runtime logic).
+- **eBPF Evasion**: Implements advanced indirect syscalls via vDSO gadget resolution, bypassing modern eBPF tracing.
+- **XOR Encrypted Staged Blobs**: Payloads and delivery blobs are XOR encrypted in-transit.
 - **In-Memory Loading**: Loads ELF binaries directly from memory (sRDI-like).
 - **Encryption & Compression**: AES-CTR + DEFLATE are handled in Stage 1.
 - **Multiple Protocols**: Supports HTTP, TCP, and UDP for payload delivery.

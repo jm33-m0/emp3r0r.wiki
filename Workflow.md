@@ -43,7 +43,7 @@ Key flags (see `generate -h`):
 - `--p2p-transport`: Mesh hop transport (`mtls` default, or `kcp`).
 - `--proxy`, `--cdn`, `--kcp`: C2 transport options as needed.
 
-Conditional C2 is controlled by `emp3r0r.json` (`PreflightURL`, `PreflightIntervalMin`, `PreflightIntervalMax`).
+Conditional C2 is controlled by `build config` (`PreflightURL`, `PreflightIntervalMin`, `PreflightIntervalMax`).
 
 The generated agent is saved under `~/.emp3r0r` (default workspace).
 

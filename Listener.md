@@ -10,6 +10,7 @@ The emp3r0r framework provides listeners for serving payloads over multiple prot
 
 - **Standalone Listener**: A standalone program ([core/cmd/listener](https://github.com/jm33-m0/emp3r0r/tree/master/core/cmd/listener)) deployable on any system.
 - **Agent-Side Listener Module**: A built-in `listener` module integrated into the emp3r0r agent for pivoting and lateral movement on compromised targets.
+- **In-Memory File System (memfs)**: The listener module fully supports `memfs`, utilizing `ReadFileAgent` to securely serve payloads directly from memory without writing to disk.
 
 ## When to Use the Listener
 
