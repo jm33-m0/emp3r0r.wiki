@@ -27,6 +27,11 @@ emp3r0r client --c2-port 12345 \
 
 ## 2. Generate an Agent
 
+> [!WARNING]
+> **Strict Build & Key Compatibility**: emp3r0r runtime compatibility strictly requires the **SAME BUILD** and **SAME KEYS**. Different builds (even with the same source code) or batches are **NOT compatible** with each other due to TOFU (Trust On First Use) and cryptographic route pinning.
+> * Always use the exact same C2 CWD (`~/.emp3r0r`) and build artifacts for a given campaign.
+> * Generate one agent for each target using the same server instance.
+
 Generate the agent from the console with explicit payload and transport flags.
 
 ```bash
