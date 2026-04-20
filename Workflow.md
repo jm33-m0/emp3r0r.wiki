@@ -31,6 +31,7 @@ emp3r0r client --c2-port 12345 \
 > **Strict Build & Key Compatibility**: emp3r0r runtime compatibility strictly requires the **SAME BUILD** and **SAME KEYS**. Different builds (even with the same source code) or batches are **NOT compatible** with each other due to TOFU (Trust On First Use) and cryptographic route pinning.
 > * Always use the exact same C2 CWD (`~/.emp3r0r`) and build artifacts for a given campaign.
 > * Generate one agent for each target using the same server instance.
+> * **Single Execution (TOFU)**: Because an agent's identity is permanently pinned upon first connection, simply re-running the payload on a target later will be rejected by the server. If you need to execute an agent payload a second time (e.g., after it was killed), you must explicitly clear its pinned identity on the C2 first using the `forget_agent` command.
 
 Generate the agent from the console with explicit payload and transport flags.
 
