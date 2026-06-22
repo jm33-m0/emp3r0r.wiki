@@ -8,7 +8,7 @@
   "description": "string", // 短帮助文本
   "platform": "linux|windows|all", // 目标平台
   "arch": "amd64|386|arm64|...", // 目标架构
-  "type": "script|binary|coff", // 执行类型
+  "type": "script|binary|coff|starlark", // 执行类型
   "entry": "路径或命令", // 入口点 (脚本路径、可执行文件名称等)
   "args": [
     // 可选的通用参数
@@ -172,6 +172,77 @@ JSON 模式与 COFF 模块保持一致：
 
 - Linux COFF 执行路径：`core/internal/agent/modules/coff_linux.go`
 - Windows COFF 执行路径：`core/internal/agent/modules/coff_windows.go`
+
+## Starlark 模块 (内置脚本引擎)
+
+emp3r0r 拥有内置的 Starlark 脚本引擎 (Go 语言实现的一种 Python 方言)。这允许你编写类似 Python 的脚本模块，它们完全在 agent 的内存中运行，无需在目标机器上安装 Python (或任何其他解释器)。
+
+### 配置 (`config.json`)
+
+要定义 Starlark 模块，需将 `agent_config.type` 设置为 `"starlark"`。
+
+```json
+{
+  "name": "starlark_example",
+  "comment": "示例 Starlark 模块",
+  "platform": "generic",
+  "agent_config": {
+    "exec": "run.star",
+    "files": ["run.star"],
+    "in_memory": true,
+    "type": "starlark",
+    "interactive": false
+  },
+  "parameters": [
+    {
+      "name": "arg_name",
+      "description": "示例参数",
+      "default": "value",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "invocation": {
+    "argv": [
+      {
+        "param": "arg_name"
+      }
+    ]
+  }
+}
+```
+
+### Starlark 脚本入口点
+
+您的脚本 (如 `run.star`) 必须定义一个 `main(*args)` 函数。在脚本内部，您可以使用全局 `argv` 列表（包含配置中定义的参数），并调用 Go agent 暴露的若干内置 API：
+
+#### 内置 API
+- `read_file(path)`：读取文件并将其内容作为字符串返回。
+- `write_file(path, content)`：向文件写入字符串内容。
+- `list_dir(path)`：列出目录内容，返回字符串列表。
+- `exists(path)`：如果路径存在返回 `True`，否则返回 `False`。
+- `mkdir(path)`：递归创建目录。
+- `remove(path)`：递归删除文件或目录。
+- `http_get(url)`：执行 HTTP GET 请求并返回响应正文字符串。
+- `http_post(url, content_type, body)`：执行 HTTP POST 请求并返回响应正文字符串。
+- `exec_cmd(cmd, args=[...])`：执行系统命令并返回标准输出和错误输出。
+- `list_processes()`：(仅限 Linux) 列出正在运行的进程，返回包含 `pid`、`ppid`、`name` 和 `cmdline` 的字典列表。
+
+#### 示例脚本 (`run.star`)
+```python
+def main(*args):
+    print("Executing Starlark module...")
+    print("Arguments: " + str(argv))
+    
+    # 检查文件是否存在
+    if exists("test.txt"):
+        content = read_file("test.txt")
+        print("Content: " + content)
+    else:
+        write_file("test.txt", "Hello from Starlark!")
+        
+    return "Success"
+```
 
 ## 内存辅助功能
 

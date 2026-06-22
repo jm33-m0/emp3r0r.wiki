@@ -27,17 +27,35 @@
 > [!IMPORTANT]
 > **会话一致性**：请务必统一 C2 部署版本与`~/.emp3r0r`会话文件，以避免基础设施失效。
 
-### 选项 1：快速安装（推荐）
+### 选项 1：Docker / Podman 部署（推荐）
 
-此脚本会自动下载源代码，安装依赖项（包括 Go 和 Zig），构建并安装 emp3r0r。
+推荐使用容器化环境（Docker 或 Podman）构建和运行 emp3r0r。这可以确保所有依赖项（例如 Go 和 Zig）完全隔离且干净。
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/jm33-m0/emp3r0r/refs/heads/v4/install.sh | bash
+# 克隆仓库
+git clone --depth=1 https://github.com/jm33-m0/emp3r0r.git && cd emp3r0r
+
+# 步骤 1：使用临时容器在主机上构建包
+# （如果使用 Docker，只需将 'podman' 替换为 'docker'）
+podman run --rm -v .:/src:z -w /src/core golang:1.26.2 \
+    /bin/bash -c "apt update && apt install -y sudo curl git jq tmux zstd libcap2-bin build-essential && ./build.sh --install"
+
+# 步骤 2：构建精简的生产镜像
+podman build -t emp3r0r:latest .
+
+# 运行服务器。请确保根据您的环境更改端口映射。
+mkdir -p ~/.emp3r0r
+podman run -it --rm --cap-add=NET_ADMIN --device /dev/net/tun:/dev/net/tun \
+  -v "$HOME/.emp3r0r:/root/.emp3r0r" \
+  -p 12345:12345 -p 13377:13377/udp \
+  --name emp3r0r-server \
+  emp3r0r:latest \
+  server --c2-hosts 1.2.3.4 --http-port 12345 --operator-port 13377
 ```
 
-### 选项 2：从源码构建
+### 选项 2：在主机上从源码构建
 
-如果您更喜欢从源码构建：
+如果您更喜欢直接在主机上从源码构建：
 
 ```bash
 # 克隆仓库

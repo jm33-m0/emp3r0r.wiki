@@ -8,7 +8,7 @@ Single JSON definition drives module execution. Common fields:
   "description": "string", // Short help text
   "platform": "linux|windows|all", // Target platform
   "arch": "amd64|386|arm64|...", // Target architecture
-  "type": "script|binary|coff", // Execution type
+  "type": "script|binary|coff|starlark", // Execution type
   "entry": "path or command", // Entry point (script path, exe name, etc.)
   "args": [
     // Optional generic args
@@ -172,6 +172,77 @@ Runtime internals:
 
 - Linux COFF execution path: `core/internal/agent/modules/coff_linux.go`
 - Windows COFF execution path: `core/internal/agent/modules/coff_windows.go`
+
+## Starlark Modules (Embedded Scripting Engine)
+
+emp3r0r features an embedded Starlark scripting engine (a Python dialect implemented in Go). This allows you to write Python-like scripting modules that run entirely in memory on the agent without needing Python (or any other interpreter) installed on the target machine.
+
+### Configuration (`config.json`)
+
+To define a Starlark module, set `agent_config.type` to `"starlark"`.
+
+```json
+{
+  "name": "starlark_example",
+  "comment": "Example Starlark module",
+  "platform": "generic",
+  "agent_config": {
+    "exec": "run.star",
+    "files": ["run.star"],
+    "in_memory": true,
+    "type": "starlark",
+    "interactive": false
+  },
+  "parameters": [
+    {
+      "name": "arg_name",
+      "description": "Example parameter",
+      "default": "value",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "invocation": {
+    "argv": [
+      {
+        "param": "arg_name"
+      }
+    ]
+  }
+}
+```
+
+### Starlark Script Entry Point
+
+Your script (e.g., `run.star`) must define a `main(*args)` function. Inside the script, you can use the global `argv` list containing the arguments defined in the configuration, and access several built-in APIs exposed by the Go agent:
+
+#### Built-in APIs
+- `read_file(path)`: Reads a file and returns its content as a string.
+- `write_file(path, content)`: Writes string content to a file.
+- `list_dir(path)`: Lists directory contents, returning a list of strings.
+- `exists(path)`: Returns `True` if the path exists, `False` otherwise.
+- `mkdir(path)`: Creates directories recursively.
+- `remove(path)`: Removes files or directories recursively.
+- `http_get(url)`: Performs an HTTP GET request and returns the response body string.
+- `http_post(url, content_type, body)`: Performs an HTTP POST request and returns the response body string.
+- `exec_cmd(cmd, args=[...])`: Executes a system command and returns the combined stdout/stderr output.
+- `list_processes()`: (Linux only) Lists running processes and returns a list of dictionaries with `pid`, `ppid`, `name`, and `cmdline`.
+
+#### Example Script (`run.star`)
+```python
+def main(*args):
+    print("Executing Starlark module...")
+    print("Arguments: " + str(argv))
+    
+    # Check if a file exists
+    if exists("test.txt"):
+        content = read_file("test.txt")
+        print("Content: " + content)
+    else:
+        write_file("test.txt", "Hello from Starlark!")
+        
+    return "Success"
+```
 
 ## In-Memory Helpers
 

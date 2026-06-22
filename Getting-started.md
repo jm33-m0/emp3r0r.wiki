@@ -27,17 +27,35 @@ It supports a variety of transport mechanisms for secure communication.
 > [!IMPORTANT]
 > **Consistency Alert**: Mismatched C2 builds or session files will cause infrastructure failure. Use consistent deployments and `~/.emp3r0r` files.
 
-### Option 1: Quick Installation (Recommended)
+### Option 1: Docker / Podman Deployment (Recommended)
 
-This script automatically downloads the source code, installs dependencies (including Go and Zig), builds and installs emp3r0r.
+Building and running emp3r0r using a containerized environment (Docker or Podman) is the recommended method. This ensures that all dependencies (such as Go and Zig) are clean and isolated.
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/jm33-m0/emp3r0r/refs/heads/v4/install.sh | bash
+# Clone the repository
+git clone --depth=1 https://github.com/jm33-m0/emp3r0r.git && cd emp3r0r
+
+# Step 1: Build the archive on the host using a throwaway container
+# (If using Docker, replace 'podman' with 'docker')
+podman run --rm -v .:/src:z -w /src/core golang:1.26.2 \
+    /bin/bash -c "apt update && apt install -y sudo curl git jq tmux zstd libcap2-bin build-essential && ./build.sh --install"
+
+# Step 2: Build the slim production image
+podman build -t emp3r0r:latest .
+
+# Run the server. Be sure to change your port mappings to fit your environment.
+mkdir -p ~/.emp3r0r
+podman run -it --rm --cap-add=NET_ADMIN --device /dev/net/tun:/dev/net/tun \
+  -v "$HOME/.emp3r0r:/root/.emp3r0r" \
+  -p 12345:12345 -p 13377:13377/udp \
+  --name emp3r0r-server \
+  emp3r0r:latest \
+  server --c2-hosts 1.2.3.4 --http-port 12345 --operator-port 13377
 ```
 
-### Option 2: Build from Source
+### Option 2: Build from Source on Host
 
-If you prefer to build from source:
+If you prefer to build from source directly on your host machine:
 
 ```bash
 # Clone the repository
